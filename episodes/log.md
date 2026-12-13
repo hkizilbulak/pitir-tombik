@@ -3,6 +3,6 @@
 | Tarih | Bölüm | Durum |
 |---|---|---|
 | 2026-12-13 | Bal Kavanozu | Kullanıcı tarafından elle yayınlandı |
-| — | Yağmur | Hazır, yayınlanmadı |
-| — | Uçan Atkı | Hazır, yayınlanmadı |
-| — | Kar Günü | Hazır, yayınlanmadı |
+| 2026-12-14 | Yağmur | Buffer'da planlandı (YT 17:00, IG 19:00, TT 20:30) |
+| 2026-12-15 | Uçan Atkı | Buffer'da planlandı (YT 17:00, IG 19:00, TT 20:30) |
+| 2026-12-16 | Kar Günü | Buffer'da planlandı (YT 17:00, IG 19:00, TT 20:30) |
