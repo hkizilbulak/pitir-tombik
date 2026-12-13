@@ -6,3 +6,4 @@
 | 2026-12-14 | Yağmur | Buffer'da planlandı (YT 17:00, IG 19:00, TT 20:30) |
 | 2026-12-15 | Uçan Atkı | Buffer'da planlandı (YT 17:00, IG 19:00, TT 20:30) |
 | 2026-12-16 | Kar Günü | Buffer'da planlandı (YT 17:00, IG 19:00, TT 20:30) |
+| 2026-12-17 | Sürpriz Pasta | Buffer'da planlandı (YT 17:00, IG 19:00, TT 20:30) – motorla üretilen ilk bölüm |

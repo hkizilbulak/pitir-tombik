@@ -50,7 +50,7 @@ def metinler(bolum, ayar):
     yt_aciklama = (f"{m['ozet_tr']}\n\n{ALT_BILGI_YT}\n\n"
                    + ' '.join(hs['brand'] + hs['tr'][:3] + [m['etiket_tr']]))
     ig = (f"{m['kanca_tr']}\n\n{m['kanca_en']}\n\n{ALT_BILGI_IG}\n\n"
-          + ' '.join(hs['brand'] + hs['tr'][:3] + hs['en'][:2] + [m['etiket_en']]))
+          + ' '.join(hs['brand'] + hs['tr'][:3] + [hs['en'][0], hs['en'][2]] + [m['etiket_en']]))
     tt = f"{m['kanca_tr']} #pitirandtombik #çizgifilm #cartoon {m['etiket_en']} #fyp"
     sonuc = {
         'bolum': bolum.baslik,
