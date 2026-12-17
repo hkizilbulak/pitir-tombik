@@ -1,0 +1,120 @@
+# Pıtır & Tombik – Kayan Yıldız
+# Koordinatlar: ekran 1080x1920, zemin y=1500. Zamanlar sahne başından saniye.
+baslik: Kayan Yıldız
+kod: kayan-yildiz
+tarih: 2026-12-18
+acilis_yazisi: true
+kucuk_resim: {sahne: 1, t: 3.25}
+
+metinler:
+  youtube_baslik: "Gökten düşen yıldızı kim yakalayacak? ⭐"
+  ozet_tr: "Bir kış gecesi gökten bir yıldız kayar! Pıtır ve Tombik onu bulmak için ormana koşar, buzlu gölette işler biraz kayar… ⭐❄️"
+  kanca_tr: "Gökten düşen yıldızın peşinde… Tombik buzda ne yaptı böyle? ⭐😂"
+  kanca_en: "Chasing a fallen star… what did Tombik just do on the ice? ⭐😂"
+  etiket_tr: "#kayanyıldız"
+  etiket_en: "#shootingstar"
+
+sahneler:
+  # 1) Gece bahçesi: yıldızları seyrederken bir yıldız kayar, peşine düşerler
+  - mekan: gece_bahce
+    sure: 8.0
+    muzik: sakin
+    oyuncular:
+      tombik: {x: 420, y: 1500, yon: sag, olcek: 1.05}
+      pitir: {x: 640, y: 1500, yon: sol, olcek: 0.85}
+    esyalar:
+      - {id: yildiz, tur: yildiz, x: 120, y: 200, olcek: 0.7}
+    olaylar:
+      - {t: 0.0, kim: yildiz, eylem: gizle}
+      - {t: 0.0, kim: [tombik, pitir], eylem: bak, hedef: yukari}
+      - {t: 2.55, kim: yildiz, eylem: goster}
+      - {t: 0.3, kim: tombik, eylem: ifade, ifade: mutlu}
+      - {t: 0.3, kim: pitir, eylem: ifade, ifade: sevgi}
+      - {t: 2.6, efekt: parilti, kim: yildiz}
+      - {t: 2.7, kim: yildiz, eylem: git, hedef: [1200, 1150], sure: 1.3, ses: swish}
+      - {t: 2.7, kim: yildiz, eylem: dondur, derece: 360}
+      - {t: 3.0, kim: [tombik, pitir], eylem: ifade, ifade: sasirmis, sure: 1.0}
+      - {t: 3.0, efekt: unlem, kim: pitir}
+      - {t: 3.1, kim: pitir, eylem: zipla, sure: 0.45, yukseklik: 100}
+      - {t: 4.1, kim: pitir, eylem: ifade, ifade: kararli}
+      - {t: 4.3, kim: pitir, eylem: uc, hedef: [1200, 1150], sure: 1.6}
+      - {t: 4.6, kim: tombik, eylem: ifade, ifade: kararli}
+      - {t: 4.7, kim: tombik, eylem: kos, hedef: [1250, 1500], sure: 2.4}
+
+  # 2) Gece ormanı: koşarken Tombik tökezler, Pıtır geri dönüp yardım eder
+  - mekan: orman_acikligi
+    ton: gece
+    hava: ates_bocegi
+    sure: 8.0
+    muzik: macera
+    oyuncular:
+      pitir: {x: -100, y: 1150, yon: sag, olcek: 0.85}
+      tombik: {x: -200, y: 1500, yon: sag, olcek: 1.05}
+    olaylar:
+      - {t: 0.0, kim: pitir, eylem: uc, hedef: [720, 1120], sure: 1.6}
+      - {t: 0.2, kim: tombik, eylem: kos, hedef: [440, 1500], sure: 1.8}
+      - {t: 2.0, kim: tombik, eylem: dus, sure: 1.2}
+      - {t: 2.05, kamera: salla, guc: 12, sure: 0.35}
+      - {t: 2.2, kim: pitir, eylem: ifade, ifade: korkmus, sure: 0.8}
+      - {t: 2.4, kim: pitir, eylem: kon, hedef: [690, 1500], sure: 0.8}
+      - {t: 3.4, kim: tombik, eylem: ifade, ifade: uzgun, sure: 1.0}
+      - {t: 3.5, kim: pitir, eylem: salla, sure: 1.0}
+      - {t: 4.6, kim: tombik, eylem: ifade, ifade: gulme}
+      - {t: 4.6, efekt: kalpler, kim: pitir}
+      - {t: 5.0, kim: tombik, eylem: zipla, sure: 0.5, yukseklik: 60}
+      - {t: 5.7, kim: pitir, eylem: uc, hedef: [1200, 1200], sure: 1.5}
+      - {t: 5.8, kim: tombik, eylem: kos, hedef: [1250, 1500], sure: 1.8}
+
+  # 3) Donmuş gölet: yıldız buzun ortasında; Tombik kayıp gider, Pıtır yıldızı kapar
+  - mekan: donmus_golet
+    ton: gece
+    sure: 9.0
+    muzik: komik
+    oyuncular:
+      tombik: {x: -180, y: 1460, yon: sag, olcek: 1.05}
+      pitir: {x: -80, y: 1150, yon: sag, olcek: 0.85}
+    esyalar:
+      - {id: yildiz, tur: yildiz, x: 560, y: 1600, olcek: 0.7}
+    olaylar:
+      - {t: 0.3, efekt: parilti, kim: yildiz}
+      - {t: 0.0, kim: tombik, eylem: kos, hedef: [200, 1560], sure: 1.4}
+      - {t: 0.0, kim: pitir, eylem: uc, hedef: [260, 1180], sure: 1.4}
+      - {t: 1.5, kim: tombik, eylem: kay, hedef: [860, 1560], sure: 1.6, ifade: korkmus}
+      - {t: 1.6, efekt: ter, kim: tombik}
+      - {t: 2.2, kim: pitir, eylem: ifade, ifade: sasirmis, sure: 0.8}
+      - {t: 3.1, kim: tombik, eylem: dus, sure: 1.3}
+      - {t: 3.15, kamera: salla, guc: 14, sure: 0.4}
+      - {t: 3.2, efekt: yildizlar, kim: tombik}
+      - {t: 3.3, kim: pitir, eylem: kon, hedef: [470, 1600], sure: 0.8}
+      - {t: 4.1, kim: pitir, eylem: al, esya: yildiz}
+      - {t: 4.1, efekt: parilti, kim: pitir}
+      - {t: 4.2, kim: pitir, eylem: ifade, ifade: gulme}
+      - {t: 5.0, kim: pitir, eylem: kon, hedef: [610, 1580], sure: 1.2}
+      - {t: 6.4, kim: tombik, eylem: ifade, ifade: sasirmis, sure: 0.6}
+      - {t: 7.0, kim: tombik, eylem: ifade, ifade: gulme}
+      - {t: 7.0, efekt: kalpler, kim: tombik}
+
+  # 4) Ağaç evin önünde gece sofrası: yıldız masada lamba gibi parlar, sarılma
+  - mekan: agac_ev
+    ton: gece
+    sure: 9.0
+    muzik: duygusal
+    oyuncular:
+      tombik: {x: 300, y: 1390, yon: sag, olcek: 1.05}
+      pitir: {x: 690, y: 1205, yon: sol, olcek: 0.8, katman: on, z: 3000}
+    esyalar:
+      - {id: sofra, tur: sofra, x: 540, y: 1500, katman: on}
+      - {id: yildiz, tur: yildiz, x: 540, y: 1205, olcek: 0.8, katman: on, z: 2000}
+      - {id: kupa, tur: kupa, x: 370, y: 1205, olcek: 0.6, katman: on, z: 2001}
+      - {id: kurabiye, tur: kurabiye, x: 800, y: 1205, olcek: 0.5, katman: on, z: 2001}
+    olaylar:
+      - {t: 0.3, efekt: parilti, kim: yildiz}
+      - {t: 0.6, kim: tombik, eylem: ifade, ifade: mutlu}
+      - {t: 0.6, kim: pitir, eylem: ifade, ifade: sevgi}
+      - {t: 1.2, efekt: notalar, kim: tombik, sure: 2.0}
+      - {t: 2.8, kim: yildiz, eylem: zipla, sure: 0.5, yukseklik: 40}
+      - {t: 2.9, efekt: parilti, kim: yildiz}
+      - {t: 3.0, kim: [tombik, pitir], eylem: sevin, sure: 1.4}
+      - {t: 4.7, kim: pitir, eylem: uc, hedef: [430, 1140], sure: 0.8}
+      - {t: 5.6, kim: [tombik, pitir], eylem: saril, sure: 3.0}
+      - {t: 5.6, kamera: yakinlas, kim: tombik, olcek: 1.3, sure: 1.2}
