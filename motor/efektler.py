@@ -110,7 +110,7 @@ def _toz(ctx, x, y, s, yon, dt, k, rr, e):
         py = (y + 20 * s) + math.sin(ang) * d * 0.4
         r = (26 + i % 3 * 8) * s * (0.6 + k)
         ctx.arc(px, py, r, 0, TAU)
-        renk(ctx, hx('#D9C6A5', 0.8 * (1 - k)))
+        renk(ctx, hx(e.get('renk', '#D9C6A5'), 0.8 * (1 - k)))
         ctx.fill()
 
 
