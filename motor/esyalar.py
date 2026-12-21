@@ -397,8 +397,31 @@ def kizak(ctx, d):
 
 
 def kar_topu(ctx, d):
+    iz = d.get('iz', False)          # iz: true → büyük topta ince kontur, gölge ve yuvarlanma izleri
+    s = max(d.get('olcek', 1.0), 0.01)
     ctx.arc(0, -30, 30, 0, TAU)
-    doldur(ctx, hx('#FFFFFF'), hx('#5C7A99'), 4)
+    doldur(ctx, hx('#FFFFFF'), hx('#5C7A99'), min(4, 7 / s) if iz else 4)
+    if not iz:
+        return
+    ctx.save()
+    ctx.arc(0, -30, 29.2, 0, TAU)
+    ctx.clip()
+    ctx.set_fill_rule(1)
+    ctx.arc(0, -30, 40, 0, TAU)
+    ctx.new_sub_path()
+    ctx.arc(-6, -37, 31, 0, TAU)
+    renk(ctx, hx('#CFE3F5'))
+    ctx.fill()
+    ctx.set_fill_rule(0)
+    ctx.translate(0, -30)
+    ctx.rotate(d['x'] / (30 * s))    # yol aldıkça döner
+    for (a, r, uz) in ((0.2, 19, 0.9), (1.9, 12, 1.1), (2.9, 21, 0.7), (4.2, 17, 1.0), (5.3, 9, 1.0)):
+        ctx.arc(0, 0, r, a, a + uz)
+        renk(ctx, hx('#9DBFDD'))
+        ctx.set_line_width(1.6)
+        ctx.set_line_cap(1)
+        ctx.stroke()
+    ctx.restore()
 
 
 def yildiz_esya(ctx, d):

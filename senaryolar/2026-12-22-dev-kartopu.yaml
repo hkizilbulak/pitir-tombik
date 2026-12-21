@@ -1,0 +1,189 @@
+# Pıtır & Tombik – Dev Kartopu
+# Koordinatlar: ekran 1080x1920, zemin y=1500. Zamanlar sahne başından saniye.
+# Kartopu yarıçapı = 30 x olcek; `iz: true` yuvarlanma izlerini açar.
+baslik: Dev Kartopu
+kod: dev-kartopu
+tarih: 2026-12-22
+acilis_yazisi: true
+kucuk_resim: {sahne: 2, t: 4.6}
+
+metinler:
+  youtube_baslik: "Minik kartopu nasıl dev oldu? ❄️"
+  ozet_tr: "Pıtır minicik bir kartopu yapar ama top yuvarlandıkça büyür, büyür… ve Tombik'i de önüne katar! Peki bu kardan adam neden tanıdık geliyor? ❄️⛄"
+  kanca_tr: "Minik kartopu dev oldu, Tombik ortadan kayboldu… Bu kardan adam kim? ⛄😂"
+  kanca_en: "One tiny snowball, one missing bear… so who's this snowman? ⛄😂"
+  etiket_tr: "#kartopu"
+  etiket_en: "#snowball"
+
+sahneler:
+  # 1) Kızak yokuşu: Pıtır kartopunu iter, top büyüyüp Tombik'i kovalar
+  - mekan: kizak_yokusu
+    hava: kar
+    sure: 8.0
+    muzik: neseli
+    oyuncular:
+      pitir: {x: 110, y: 1500, yon: sag, olcek: 0.85}
+      tombik: {x: 860, y: 1500, yon: sol, olcek: 1.05}
+    esyalar:
+      - {id: top, tur: kar_topu, x: 215, y: 1500, olcek: 1.1, iz: true}
+    olaylar:
+      - {t: 0.6, kim: tombik, eylem: salla, sure: 1.2}
+      - {t: 0.9, kim: pitir, eylem: ifade, ifade: kararli}
+      - {t: 1.2, kim: pitir, eylem: yuru, hedef: [270, 1500], sure: 1.9}
+      - {t: 1.2, kim: top, eylem: yuru, hedef: [410, 1500], sure: 1.9}
+      - {t: 1.2, kim: top, eylem: buyu, olcek: 2.4, sure: 1.9}
+      - {t: 3.2, kim: pitir, eylem: ifade, ifade: gulme, sure: 1.0}
+      - {t: 3.2, kim: pitir, eylem: sevin, sure: 0.9}
+      - {t: 3.2, kim: tombik, eylem: ifade, ifade: gulme, sure: 1.2}
+      - {t: 4.3, kim: top, eylem: yuru, hedef: [560, 1500], sure: 1.3}
+      - {t: 4.3, kim: top, eylem: buyu, olcek: 4.0, sure: 1.3}
+      - {t: 4.3, ses: kayma, kazanc: 0.6}
+      - {t: 4.6, kim: [tombik, pitir], eylem: ifade, ifade: sasirmis, sure: 1.1}
+      - {t: 4.6, efekt: unlem, kim: tombik}
+      - {t: 5.6, kim: tombik, eylem: kos, hedef: [1400, 1500], sure: 1.7, ifade: korkmus}
+      - {t: 5.95, kim: top, eylem: yuru, hedef: [1450, 1500], sure: 2.0}
+      - {t: 5.95, kim: top, eylem: buyu, olcek: 6.0, sure: 1.6}
+      - {t: 5.8, kamera: salla, guc: 8, sure: 1.0}
+      - {t: 5.9, kim: pitir, eylem: ifade, ifade: korkmus}
+      - {t: 6.4, kim: pitir, eylem: uc, hedef: [1250, 950], sure: 1.9}
+
+  # 2) Donmuş gölet: Tombik topun üstüne zıplar, sirk ayısı gibi dengede gider
+  - mekan: donmus_golet
+    hava: kar
+    sure: 7.8
+    muzik: komik
+    oyuncular:
+      tombik: {x: -180, y: 1560, yon: sag, olcek: 1.05, ifade: korkmus, z: 1561}
+      pitir: {x: -420, y: 760, yon: sag, olcek: 0.85, ifade: korkmus}
+    esyalar:
+      - {id: top, tur: kar_topu, x: -620, y: 1560, olcek: 6.0, iz: true}
+    olaylar:
+      - {t: 0.1, kim: tombik, eylem: kos, hedef: [760, 1560], sure: 1.7}
+      - {t: 0.4, kim: top, eylem: yuru, hedef: [400, 1560], sure: 2.2}
+      - {t: 1.8, kim: tombik, eylem: zipla, hedef: [400, 1204], yukseklik: 260, sure: 0.8, yon: sag}
+      - {t: 1.3, kim: pitir, eylem: uc, hedef: [180, 760], sure: 1.5}
+      - {t: 2.7, kim: tombik, eylem: yuru, hedef: [640, 1204], sure: 3.0}
+      - {t: 2.7, kim: top, eylem: yuru, hedef: [640, 1560], sure: 3.0}
+      - {t: 2.7, kim: tombik, eylem: ifade, ifade: sasirmis, sure: 1.0}
+      - {t: 2.8, efekt: ter, kim: tombik}
+      - {t: 3.8, kim: tombik, eylem: ifade, ifade: gulme, sure: 2.0}
+      - {t: 3.9, efekt: notalar, kim: tombik, sure: 1.6}
+      - {t: 3.9, kim: pitir, eylem: ifade, ifade: gulme, sure: 2.0}
+      - {t: 3.4, kim: pitir, eylem: uc, hedef: [270, 820], sure: 1.8}
+      - {t: 5.9, kim: tombik, eylem: ifade, ifade: korkmus}
+      - {t: 5.9, kim: pitir, eylem: ifade, ifade: korkmus}
+      - {t: 5.8, kim: tombik, eylem: kos, hedef: [1450, 1204], sure: 1.7}
+      - {t: 5.8, kim: top, eylem: kos, hedef: [1450, 1560], sure: 1.7}
+      - {t: 6.1, kim: pitir, eylem: uc, hedef: [1250, 800], sure: 1.6}
+
+  # 3) Karlı ev: top patlar, Tombik kardan adam olur; Pıtır üzülür, sarılınca Tombik çıkar
+  - mekan: karli_ev
+    hava: kar
+    sure: 10.5
+    muzik: duygusal
+    oyuncular:
+      tombik: {x: -300, y: 1144, yon: sag, olcek: 1.05, ifade: korkmus, z: 1501}
+      pitir: {x: -250, y: 900, yon: sag, olcek: 0.85, ifade: korkmus, z: 1600}
+    esyalar:
+      - {id: top, tur: kar_topu, x: -300, y: 1500, olcek: 6.0, iz: true}
+      - {id: adam, tur: kardan_adam, x: 640, y: 1500, olcek: 1.25}
+      - {id: sal, tur: atki, x: 640, y: 1160, olcek: 0.75, z: 1502}
+    olaylar:
+      - {t: 0.0, kim: [adam, sal], eylem: gizle}
+      - {t: 0.0, kim: tombik, eylem: kos, hedef: [640, 1144], sure: 1.5}
+      - {t: 0.0, kim: top, eylem: kos, hedef: [640, 1500], sure: 1.5}
+      - {t: 1.5, ses: gum}
+      - {t: 1.5, kamera: salla, guc: 20, sure: 0.6}
+      - {t: 1.30, efekt: toz, renk: '#FFFFFF', x: 640, y: 1440, sure: 1.2}
+      - {t: 1.32, efekt: toz, renk: '#FFFFFF', x: 530, y: 1380, sure: 1.2}
+      - {t: 1.35, efekt: toz, renk: '#FFFFFF', x: 750, y: 1400, sure: 1.2}
+      - {t: 1.38, efekt: toz, renk: '#FFFFFF', x: 580, y: 1250, sure: 1.2}
+      - {t: 1.40, efekt: toz, renk: '#FFFFFF', x: 710, y: 1230, sure: 1.2}
+      - {t: 1.42, efekt: toz, renk: '#FFFFFF', x: 640, y: 1120, sure: 1.2}
+      - {t: 1.45, efekt: toz, renk: '#FFFFFF', x: 510, y: 1170, sure: 1.2}
+      - {t: 1.47, efekt: toz, renk: '#FFFFFF', x: 770, y: 1150, sure: 1.2}
+      - {t: 1.50, efekt: toz, renk: '#FFFFFF', x: 640, y: 1320, sure: 1.2}
+      - {t: 1.52, efekt: toz, renk: '#FFFFFF', x: 560, y: 1060, sure: 1.2}
+      - {t: 1.55, efekt: toz, renk: '#FFFFFF', x: 720, y: 1040, sure: 1.2}
+      - {t: 1.57, efekt: toz, renk: '#FFFFFF', x: 640, y: 1210, sure: 1.2}
+      - {t: 1.65, kim: [top, tombik], eylem: gizle}
+      - {t: 1.65, kim: [adam, sal], eylem: goster}
+      - {t: 1.2, kim: pitir, eylem: kon, hedef: [250, 1500], sure: 1.6}
+      - {t: 3.0, kim: pitir, eylem: ifade, ifade: sasirmis, sure: 1.0}
+      - {t: 3.0, efekt: soru, kim: pitir}
+      - {t: 3.2, kim: pitir, eylem: don, yon: sol}
+      - {t: 3.7, kim: pitir, eylem: don, yon: sag}
+      - {t: 4.1, kim: pitir, eylem: ifade, ifade: uzgun, sure: 2.9}
+      - {t: 4.3, kim: pitir, eylem: yuru, hedef: [455, 1500], sure: 1.1}
+      - {t: 5.5, kim: pitir, eylem: saril, sure: 1.4}
+      - {t: 6.4, ses: titreme}
+      - {t: 6.40, kim: adam, eylem: git, hedef: [650, 1500], sure: 0.07, ses: false}
+      - {t: 6.40, kim: sal, eylem: git, hedef: [650, 1160], sure: 0.07, ses: false}
+      - {t: 6.47, kim: adam, eylem: git, hedef: [630, 1500], sure: 0.07, ses: false}
+      - {t: 6.47, kim: sal, eylem: git, hedef: [630, 1160], sure: 0.07, ses: false}
+      - {t: 6.54, kim: adam, eylem: git, hedef: [650, 1500], sure: 0.07, ses: false}
+      - {t: 6.54, kim: sal, eylem: git, hedef: [650, 1160], sure: 0.07, ses: false}
+      - {t: 6.61, kim: adam, eylem: git, hedef: [630, 1500], sure: 0.07, ses: false}
+      - {t: 6.61, kim: sal, eylem: git, hedef: [630, 1160], sure: 0.07, ses: false}
+      - {t: 6.68, kim: adam, eylem: git, hedef: [650, 1500], sure: 0.07, ses: false}
+      - {t: 6.68, kim: sal, eylem: git, hedef: [650, 1160], sure: 0.07, ses: false}
+      - {t: 6.75, kim: adam, eylem: git, hedef: [630, 1500], sure: 0.07, ses: false}
+      - {t: 6.75, kim: sal, eylem: git, hedef: [630, 1160], sure: 0.07, ses: false}
+      - {t: 6.82, kim: adam, eylem: git, hedef: [650, 1500], sure: 0.07, ses: false}
+      - {t: 6.82, kim: sal, eylem: git, hedef: [650, 1160], sure: 0.07, ses: false}
+      - {t: 6.89, kim: adam, eylem: git, hedef: [630, 1500], sure: 0.07, ses: false}
+      - {t: 6.89, kim: sal, eylem: git, hedef: [630, 1160], sure: 0.07, ses: false}
+      - {t: 6.96, kim: adam, eylem: git, hedef: [640, 1500], sure: 0.07, ses: false}
+      - {t: 6.96, kim: sal, eylem: git, hedef: [640, 1160], sure: 0.07, ses: false}
+      - {t: 6.90, efekt: toz, renk: '#FFFFFF', x: 640, y: 1440, sure: 1.2}
+      - {t: 6.93, efekt: toz, renk: '#FFFFFF', x: 530, y: 1380, sure: 1.2}
+      - {t: 6.95, efekt: toz, renk: '#FFFFFF', x: 750, y: 1400, sure: 1.2}
+      - {t: 6.98, efekt: toz, renk: '#FFFFFF', x: 580, y: 1250, sure: 1.2}
+      - {t: 7.00, efekt: toz, renk: '#FFFFFF', x: 710, y: 1230, sure: 1.2}
+      - {t: 7.03, efekt: toz, renk: '#FFFFFF', x: 640, y: 1120, sure: 1.2}
+      - {t: 7.05, efekt: toz, renk: '#FFFFFF', x: 510, y: 1170, sure: 1.2}
+      - {t: 7.08, efekt: toz, renk: '#FFFFFF', x: 770, y: 1150, sure: 1.2}
+      - {t: 7.10, efekt: toz, renk: '#FFFFFF', x: 640, y: 1320, sure: 1.2}
+      - {t: 7.12, efekt: toz, renk: '#FFFFFF', x: 560, y: 1060, sure: 1.2}
+      - {t: 7.15, efekt: toz, renk: '#FFFFFF', x: 720, y: 1040, sure: 1.2}
+      - {t: 7.18, efekt: toz, renk: '#FFFFFF', x: 640, y: 1210, sure: 1.2}
+      - {t: 7.0, ses: pop}
+      - {t: 7.15, kim: tombik, eylem: git, hedef: [660, 1500], sure: 0.02}
+      - {t: 7.2, kim: [adam, sal], eylem: gizle}
+      - {t: 7.2, kim: tombik, eylem: goster}
+      - {t: 7.2, kim: tombik, eylem: don, yon: sol}
+      - {t: 7.2, kim: tombik, eylem: ifade, ifade: gulme}
+      - {t: 7.1, kim: pitir, eylem: ifade, ifade: sasirmis, sure: 0.8}
+      - {t: 7.1, kim: pitir, eylem: zipla, hedef: [330, 1500], yukseklik: 120, sure: 0.5, yon: sag}
+      - {t: 7.9, kim: pitir, eylem: ifade, ifade: sevgi}
+      - {t: 8.0, kim: [tombik, pitir], eylem: sevin, sure: 1.0}
+      - {t: 9.0, kim: pitir, eylem: yuru, hedef: [430, 1500], sure: 0.5}
+      - {t: 9.0, efekt: kalpler, kim: tombik}
+
+  # 4) Mutfakta sıcak çikolata: masada minik bir kartopu daha belirir; kahkaha ve sarılma
+  - mekan: mutfak
+    sure: 9.0
+    muzik: duygusal
+    oyuncular:
+      tombik: {x: 300, y: 1390, yon: sag, olcek: 1.05}
+      pitir: {x: 770, y: 1205, yon: sol, olcek: 0.85, katman: on, z: 3000}
+    esyalar:
+      - {id: sofra, tur: sofra, x: 540, y: 1500, katman: on}
+      - {id: kupa, tur: kupa, x: 330, y: 1205, olcek: 0.6, katman: on, z: 2001}
+      - {id: kurabiye, tur: kurabiye, x: 910, y: 1205, olcek: 0.5, katman: on, z: 2001}
+      - {id: mini, tur: kar_topu, x: 305, y: 893, olcek: 0.9, iz: true, katman: on, z: 2500}
+    olaylar:
+      - {t: 0.5, kim: tombik, eylem: ifade, ifade: gulme, sure: 1.4}
+      - {t: 0.6, efekt: notalar, kim: tombik, sure: 1.3}
+      - {t: 1.9, kim: mini, eylem: zipla, hedef: [470, 1205], yukseklik: 60, sure: 0.6}
+      - {t: 2.5, ses: pop}
+      - {t: 2.5, kim: mini, eylem: yuru, hedef: [610, 1205], sure: 1.0}
+      - {t: 2.6, kim: [tombik, pitir], eylem: ifade, ifade: sasirmis, sure: 1.6}
+      - {t: 2.6, kim: [tombik, pitir], eylem: bak, hedef: mini}
+      - {t: 2.8, efekt: unlem, kim: pitir}
+      - {t: 4.2, kim: [tombik, pitir], eylem: ifade, ifade: gulme, sure: 1.6}
+      - {t: 4.2, kim: [tombik, pitir], eylem: sevin, sure: 1.2}
+      - {t: 5.4, kim: [tombik, pitir], eylem: bak, hedef: null}
+      - {t: 5.5, kim: pitir, eylem: uc, hedef: [430, 1140], sure: 0.8}
+      - {t: 6.3, kim: [tombik, pitir], eylem: saril, sure: 2.7}
+      - {t: 6.3, kamera: yakinlas, kim: tombik, olcek: 1.3, sure: 1.2}
