@@ -1,0 +1,128 @@
+# Pıtır & Tombik – Kayıp Fener
+# Koordinatlar: ekran 1080x1920, zemin y=1500. Zamanlar sahne başından saniye.
+# Tombik tökezler, fener karanlık ormana uçar; minik Pıtır cesaretini toplayıp feneri geri getirir.
+baslik: Kayıp Fener
+kod: kayip-fener
+tarih: 2026-12-23
+acilis_yazisi: true
+kucuk_resim: {sahne: 1, t: 3.4}
+
+metinler:
+  youtube_baslik: "Fener kayboldu, orman karanlık! 🏮"
+  ozet_tr: "Tombik bir kış gecesi feneriyle yola çıkar ama tökezleyince fener karanlık ormana uçar! Tombik'in dizleri titrer, minik Pıtır ise cesaretini toplayıp ormana dalar… 🏮✨"
+  kanca_tr: "Fener karanlık ormana düştü… minik Pıtır korkmadan peşinden uçtu! 🏮💙"
+  kanca_en: "The lantern fell into the dark forest… and tiny Pitir flew in after it! 🏮💙"
+  etiket_tr: "#fener"
+  etiket_en: "#lantern"
+
+sahneler:
+  # 1) Gece bahçesi: Pıtır Tombik'in başında, fenerle yürüyüş; Tombik tökezler, fener uçup gider
+  - mekan: gece_bahce
+    sure: 8.0
+    muzik: sakin
+    oyuncular:
+      tombik: {x: 130, y: 1500, yon: sag, olcek: 1.05}
+      pitir: {x: 130, y: 1000, yon: sag, olcek: 0.85}
+    esyalar:
+      - {id: fener, tur: fener, x: 200, y: 1400, olcek: 0.7}
+    olaylar:
+      - {t: 0.0, kim: pitir, eylem: bin, uzerine: tombik}
+      - {t: 0.0, kim: tombik, eylem: al, esya: fener, ses: false}
+      - {t: 0.2, kim: tombik, eylem: yuru, hedef: [470, 1500], sure: 2.7, ifade: mutlu}
+      - {t: 0.4, kim: pitir, eylem: ifade, ifade: mutlu}
+      - {t: 0.6, efekt: notalar, kim: tombik, sure: 2.2}
+      - {t: 3.0, kim: tombik, eylem: dus, sure: 1.1}
+      - {t: 3.05, kim: fener, eylem: firlat, hedef: [1300, 1500], yukseklik: 480, sure: 1.1, donme: 0.9}
+      - {t: 3.05, kim: pitir, eylem: in, hedef: [470, 950], sure: 0.4}
+      - {t: 3.1, kim: pitir, eylem: ifade, ifade: sasirmis, sure: 1.3}
+      - {t: 3.25, kamera: salla, guc: 12, sure: 0.4}
+      - {t: 3.5, kim: pitir, eylem: uc, hedef: [520, 980], sure: 0.6}
+      - {t: 4.3, kim: tombik, eylem: ifade, ifade: korkmus}
+      - {t: 4.3, kim: tombik, eylem: titre, sure: 1.8}
+      - {t: 4.4, efekt: ter, kim: tombik}
+      - {t: 4.5, kim: pitir, eylem: bak, hedef: tombik}
+      - {t: 5.4, kim: pitir, eylem: ifade, ifade: kararli}
+      - {t: 5.4, kim: pitir, eylem: bak, hedef: null}
+      - {t: 5.5, efekt: parilti, kim: pitir}
+      - {t: 6.1, kim: pitir, eylem: uc, hedef: [1250, 950], sure: 1.5}
+      - {t: 6.3, kim: tombik, eylem: ifade, ifade: uzgun}
+
+  # 2) Gece ormanı: Pıtır karanlıkta önce ürperir, sonra parıldayan feneri bulur ve kaldırır
+  - mekan: orman_acikligi
+    ton: gece
+    hava: ates_bocegi
+    sure: 8.5
+    muzik: gerilim
+    oyuncular:
+      pitir: {x: -100, y: 1000, yon: sag, olcek: 0.85}
+    esyalar:
+      - {id: fener, tur: fener, x: 820, y: 1500, olcek: 0.7}
+    olaylar:
+      - {t: 0.0, kim: pitir, eylem: uc, hedef: [300, 1060], sure: 1.4}
+      - {t: 1.5, kim: pitir, eylem: ifade, ifade: korkmus, sure: 1.1}
+      - {t: 1.5, kim: pitir, eylem: titre, sure: 0.9}
+      - {t: 2.6, kim: pitir, eylem: ifade, ifade: kararli}
+      - {t: 2.9, efekt: parilti, kim: fener}
+      - {t: 2.9, ses: parilti}
+      - {t: 3.2, kim: pitir, eylem: ifade, ifade: sasirmis, sure: 0.8}
+      - {t: 3.2, efekt: unlem, kim: pitir}
+      - {t: 4.0, kim: pitir, eylem: ifade, ifade: gulme}
+      - {t: 4.0, kim: pitir, eylem: kon, hedef: [720, 1500], sure: 1.0}
+      - {t: 5.1, kim: fener, eylem: git, hedef: pitir.el, sure: 0.3}
+      - {t: 5.4, kim: pitir, eylem: al, esya: fener}
+      - {t: 5.5, kim: pitir, eylem: ifade, ifade: kararli}
+      - {t: 5.6, efekt: ter, kim: pitir}
+      - {t: 6.0, kim: pitir, eylem: uc, hedef: [-250, 950], sure: 2.2}
+
+  # 3) Dere köprüsü: Tombik oturmuş üzgün beklerken Pıtır fenerle gelir; sevinç, birlikte eve
+  - mekan: dere_koprusu
+    ton: gece
+    sure: 8.0
+    muzik: duygusal
+    oyuncular:
+      tombik: {x: 330, y: 1500, yon: sag, olcek: 1.05, ifade: uzgun}
+      pitir: {x: 1250, y: 950, yon: sol, olcek: 0.85}
+    esyalar:
+      - {id: fener, tur: fener, x: 1250, y: 1000, olcek: 0.7}
+    olaylar:
+      - {t: 0.0, kim: tombik, eylem: otur}
+      - {t: 0.0, kim: pitir, eylem: al, esya: fener, ses: false}
+      - {t: 0.0, kim: pitir, eylem: uc, hedef: [650, 1080], sure: 1.8}
+      - {t: 1.2, kim: tombik, eylem: ifade, ifade: sasirmis, sure: 1.0}
+      - {t: 1.2, efekt: unlem, kim: tombik}
+      - {t: 1.6, kim: tombik, eylem: kalk}
+      - {t: 2.0, kim: pitir, eylem: kon, hedef: [600, 1500], sure: 0.8}
+      - {t: 2.9, kim: pitir, eylem: birak, hedef: tombik.el, sure: 0.4}
+      - {t: 3.3, kim: tombik, eylem: al, esya: fener}
+      - {t: 3.4, kim: tombik, eylem: ifade, ifade: gulme}
+      - {t: 3.4, kim: pitir, eylem: sevin, sure: 1.2}
+      - {t: 3.5, efekt: kalpler, kim: tombik}
+      - {t: 4.4, kim: tombik, eylem: sevin, sure: 1.0}
+      - {t: 5.5, kim: pitir, eylem: uc, hedef: tombik.bas, sure: 0.7}
+      - {t: 6.2, kim: pitir, eylem: bin, uzerine: tombik}
+      - {t: 6.2, kim: pitir, eylem: ifade, ifade: gulme}
+      - {t: 6.3, kim: tombik, eylem: yuru, hedef: [1300, 1500], sure: 1.8}
+
+  # 4) Şömineli oda: sofrada fener, sıcak içecek ve kurabiye; sarılma, Pıtır uyuyakalır
+  - mekan: somine_odasi
+    sure: 8.5
+    muzik: duygusal
+    oyuncular:
+      tombik: {x: 300, y: 1390, yon: sag, olcek: 1.05}
+      pitir: {x: 770, y: 1205, yon: sol, olcek: 0.85, katman: on, z: 3000}
+    esyalar:
+      - {id: sofra, tur: sofra, x: 540, y: 1500, katman: on}
+      - {id: fener, tur: fener, x: 560, y: 1205, olcek: 0.6, katman: on, z: 2001}
+      - {id: kupa, tur: kupa, x: 360, y: 1205, olcek: 0.6, katman: on, z: 2001}
+      - {id: kurabiye, tur: kurabiye, x: 910, y: 1205, olcek: 0.5, katman: on, z: 2001}
+    olaylar:
+      - {t: 0.4, kim: tombik, eylem: ifade, ifade: gulme, sure: 1.6}
+      - {t: 0.5, efekt: notalar, kim: tombik, sure: 1.4}
+      - {t: 0.6, kim: pitir, eylem: ifade, ifade: mutlu}
+      - {t: 2.1, kim: tombik, eylem: ifade, ifade: sevgi}
+      - {t: 2.2, efekt: kalpler, kim: tombik}
+      - {t: 2.6, kim: pitir, eylem: uc, hedef: [430, 1140], sure: 0.8}
+      - {t: 3.4, kim: [tombik, pitir], eylem: saril, sure: 4.6}
+      - {t: 3.4, kamera: yakinlas, kim: tombik, olcek: 1.3, sure: 1.2}
+      - {t: 6.0, kim: pitir, eylem: ifade, ifade: uyu}
+      - {t: 6.2, efekt: zzz, kim: pitir, sure: 2.0}
