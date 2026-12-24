@@ -13,3 +13,4 @@
 | 2026-12-22 | Dev Kartopu | Buffer'da planlandı (YT 17:00, IG 19:00, TT 20:30) |
 | 2026-12-23 | Kayıp Fener | Buffer'da planlandı (YT 17:00, IG 19:00, TT 20:30) |
 | 2026-12-24 | Kurabiye Sepeti | Buffer'da planlandı (YT 17:00, IG 19:00, TT 20:30) |
+| 2026-12-25 | Sıcacık Battaniye | Onay bekliyor (video hazır; YT 17:00, IG 19:00, TT 20:30 planlanacak) |

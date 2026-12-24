@@ -440,10 +440,40 @@ def kitap(ctx, d):
 
 
 def battaniye(ctx, d):
-    yuvarlak_dikdortgen(ctx, -200, -40, 400, 40, 18)
-    doldur(ctx, _r(d, 'mavi'), K, 5)
-    for x in range(-170, 200, 60):
-        cizgi(ctx, [(x, -40), (x, 0)], hx('#FFFFFF', 0.6), 8, 0)
+    """Katlanmış battaniye (varsayılan) ya da `acik: true` ile omuza örtülmüş, sarkan battaniye."""
+    ana = _r(d, 'mavi')
+    if d.get('acik'):
+        # Üst kenar y=-300 civarı (omuz), etek y=0; hafif dalgalı alt kenar
+        ctx.new_path()
+        ctx.move_to(-150, -290)
+        ctx.curve_to(-60, -315, 60, -315, 150, -290)
+        ctx.line_to(185, -20)
+        ctx.curve_to(120, 10, 60, -15, 0, 5)
+        ctx.curve_to(-60, -15, -120, 10, -185, -20)
+        ctx.close_path()
+        ctx.save()
+        doldur(ctx, ana, K, 6)
+        ctx.restore()
+        # ekose desen
+        for x in (-110, -40, 40, 110):
+            cizgi(ctx, [(x * 0.82, -295), (x * 1.05, -5)], hx('#FFFFFF', 0.45), 12, 0)
+        for y in (-220, -140, -60):
+            cizgi(ctx, [(-160 - (y + 300) * 0.1, y), (160 + (y + 300) * 0.1, y)], hx('#FFFFFF', 0.35), 10, 0)
+        # kıvrık üst kenar
+        ctx.new_path()
+        ctx.move_to(-155, -292)
+        ctx.curve_to(-60, -318, 60, -318, 155, -292)
+        ctx.line_to(158, -255)
+        ctx.curve_to(60, -278, -60, -278, -158, -255)
+        ctx.close_path()
+        doldur(ctx, hx('#FFF3E0'), K, 5)
+        return
+    # katlanmış: üç kat
+    for i, (w, y) in enumerate([(200, -40), (190, -80), (180, -120)]):
+        yuvarlak_dikdortgen(ctx, -w, y, 2 * w, 42, 18)
+        doldur(ctx, ana, K, 5)
+        for x in range(-w + 30, w, 60):
+            cizgi(ctx, [(x, y + 4), (x, y + 38)], hx('#FFFFFF', 0.55), 8, 0)
 
 
 CIZICILER = {

@@ -1,0 +1,145 @@
+# Pıtır & Tombik – Sıcacık Battaniye
+# Koordinatlar: ekran 1080x1920, zemin y=1500. Zamanlar sahne başından saniye.
+# Buz pateninden sonra minik Pıtır üşür; Tombik eve koşup battaniye getirir, yolda başına geçirir,
+# yokuştan battaniyeyle kayarak gelir. Evde bu kez Tombik üşür, Pıtır battaniyeyi ona örter.
+baslik: Sıcacık Battaniye
+kod: sicacik-battaniye
+tarih: 2026-12-25
+acilis_yazisi: true
+kucuk_resim: {sahne: 2, t: 4.8}
+
+metinler:
+  youtube_baslik: "Battaniye nereye uçtu? ❄️"
+  ozet_tr: "Buzda kaydıktan sonra minik Pıtır tir tir titrer! Tombik ona battaniye getirmek için eve koşar ama sakarlığı yine iş başında… Sonunda kim kimi ısıtacak? ❄️💙"
+  kanca_tr: "Pıtır üşüdü, Tombik battaniyeye koştu… ama battaniye başka yere gitti 😂❄️"
+  kanca_en: "Pitir got cold, Tombik ran for a blanket… but the blanket had other plans 😂❄️"
+  etiket_tr: "#kış"
+  etiket_en: "#winter"
+
+sahneler:
+  # 1) Donmuş gölet: Pıtır üşüyüp titrer, Tombik fark eder, aklına battaniye gelir, eve koşar
+  - mekan: donmus_golet
+    hava: kar
+    sure: 8.0
+    muzik: neseli
+    oyuncular:
+      pitir: {x: 700, y: 1500, yon: sol, olcek: 0.85}
+      tombik: {x: -220, y: 1500, yon: sag, olcek: 1.05}
+    olaylar:
+      - {t: 0.0, kim: pitir, eylem: kay, hedef: [760, 1500], sure: 1.0}
+      - {t: 0.3, kim: tombik, eylem: kay, hedef: [330, 1500], sure: 2.0, ifade: gulme}
+      - {t: 0.5, efekt: notalar, kim: tombik, sure: 1.4}
+      - {t: 1.3, kim: pitir, eylem: titre, sure: 2.8}
+      - {t: 1.3, kim: pitir, eylem: ifade, ifade: uzgun}
+      - {t: 1.4, ses: titreme}
+      - {t: 2.6, kim: tombik, eylem: ifade, ifade: sasirmis, sure: 0.7}
+      - {t: 2.7, efekt: unlem, kim: tombik}
+      - {t: 3.4, kim: tombik, eylem: ifade, ifade: uzgun, sure: 0.8}
+      - {t: 4.3, efekt: ampul, kim: tombik}
+      - {t: 4.4, kim: tombik, eylem: zipla, sure: 0.5, ifade: kararli}
+      - {t: 5.0, kim: tombik, eylem: salla, sure: 0.8}
+      - {t: 5.0, kim: pitir, eylem: ifade, ifade: sasirmis, sure: 0.8}
+      - {t: 5.9, kim: tombik, eylem: kos, hedef: [-260, 1500], sure: 1.4}
+      - {t: 6.0, efekt: soru, kim: pitir}
+      - {t: 6.3, kim: pitir, eylem: titre, sure: 1.2}
+
+  # 2) Karlı ev: battaniyeyi kapar, tökezler, battaniye başına düşer
+  - mekan: karli_ev
+    hava: kar
+    sure: 8.5
+    muzik: komik
+    oyuncular:
+      tombik: {x: 1300, y: 1500, yon: sol, olcek: 1.05}
+    esyalar:
+      - {id: battaniye, tur: battaniye, x: 780, y: 1500, olcek: 0.6, renk: turuncu, katman: on, z: 3000}
+    olaylar:
+      - {t: 0.0, kim: tombik, eylem: kos, hedef: [800, 1500], sure: 1.3, ifade: kararli}
+      - {t: 1.4, kim: tombik, eylem: egil, sure: 0.8}
+      - {t: 1.7, kim: battaniye, eylem: git, hedef: tombik.el, sure: 0.35}
+      - {t: 2.05, kim: tombik, eylem: al, esya: battaniye}
+      - {t: 2.2, kim: tombik, eylem: ifade, ifade: gulme}
+      - {t: 2.2, efekt: parilti, kim: battaniye}
+      - {t: 2.9, kim: tombik, eylem: kos, hedef: [600, 1500], sure: 0.6}
+      - {t: 3.5, kim: tombik, eylem: dus, sure: 1.2}
+      - {t: 3.55, kim: battaniye, eylem: firlat, hedef: [450, 980], yukseklik: 380, sure: 0.9, donme: 0.6}
+      - {t: 3.7, kamera: salla, guc: 12, sure: 0.4}
+      - {t: 4.5, efekt: yildizlar, kim: tombik}
+      - {t: 4.5, kim: tombik, eylem: ifade, ifade: sasirmis, sure: 1.2}
+      - {t: 4.45, kim: battaniye, eylem: git, hedef: tombik.bas, sure: 0.2, ses: false}
+      - {t: 4.7, ses: boing}
+      - {t: 5.8, kim: tombik, eylem: ifade, ifade: utangac, sure: 0.8}
+      - {t: 5.8, efekt: ter, kim: tombik}
+      - {t: 6.4, kim: battaniye, eylem: git, hedef: tombik.el, sure: 0.25, ses: false}
+      - {t: 6.65, kim: tombik, eylem: al, esya: battaniye}
+      - {t: 6.7, kim: tombik, eylem: kos, hedef: [-320, 1500], sure: 1.5, ifade: kararli}
+
+  # 3) Kızak yokuşu: battaniyeyi kızak yapıp kayar, Pıtır'ın önünde durur, onu sarar
+  - mekan: kizak_yokusu
+    hava: kar
+    sure: 8.5
+    muzik: macera
+    oyuncular:
+      tombik: {x: -220, y: 1410, yon: sag, olcek: 1.05, ifade: gulme}
+      pitir: {x: 850, y: 1500, yon: sol, olcek: 0.85}
+    esyalar:
+      - {id: battaniye, tur: battaniye, x: -220, y: 1500, olcek: 0.6, renk: turuncu, z: 3000}
+    olaylar:
+      - {t: 0.0, kim: pitir, eylem: titre, sure: 2.2}
+      - {t: 0.0, kim: pitir, eylem: ifade, ifade: uzgun}
+      - {t: 0.1, kim: tombik, eylem: kay, hedef: [560, 1410], sure: 2.2}
+      - {t: 0.1, kim: battaniye, eylem: kay, hedef: [560, 1500], sure: 2.2, ses: false}
+      - {t: 0.4, efekt: ruzgar, kim: tombik}
+      - {t: 2.3, kim: pitir, eylem: ifade, ifade: sasirmis, sure: 0.6}
+      - {t: 2.3, efekt: toz, renk: '#FFFFFF', x: 640, y: 1490, sure: 0.8}
+      - {t: 2.4, kim: tombik, eylem: zipla, hedef: [480, 1500], sure: 0.35}
+      - {t: 2.9, kim: tombik, eylem: ifade, ifade: sevgi}
+      - {t: 3.0, kim: battaniye, eylem: durum, acik: true}
+      - {t: 3.0, kim: battaniye, eylem: buyu, olcek: 0.3, sure: 0.3}
+      - {t: 3.0, kim: battaniye, eylem: git, hedef: [850, 1505], sure: 0.5}
+      - {t: 3.5, ses: sicak}
+      - {t: 3.6, kim: pitir, eylem: ifade, ifade: sevgi}
+      - {t: 3.6, efekt: kalpler, kim: pitir}
+      - {t: 4.6, kim: pitir, eylem: zipla, sure: 0.5, yukseklik: 70}
+      - {t: 4.6, kim: battaniye, eylem: zipla, sure: 0.5, yukseklik: 70, ses: false}
+      - {t: 5.3, kim: battaniye, eylem: durum, acik: false}
+      - {t: 5.3, kim: battaniye, eylem: buyu, olcek: 0.6, sure: 0.2}
+      - {t: 5.3, kim: battaniye, eylem: git, hedef: tombik.el, sure: 0.3, ses: false}
+      - {t: 5.6, kim: tombik, eylem: al, esya: battaniye}
+      - {t: 5.3, kim: pitir, eylem: uc, hedef: tombik.bas, sure: 0.8}
+      - {t: 6.1, kim: pitir, eylem: bin, uzerine: tombik}
+      - {t: 6.1, kim: tombik, eylem: ifade, ifade: gulme}
+      - {t: 6.4, kim: tombik, eylem: yuru, hedef: [1350, 1500], sure: 1.9}
+
+  # 4) Şömineli oda: bu kez Tombik titrer; Pıtır battaniyeyi ona örter, sarılma
+  - mekan: somine_odasi
+    sure: 9.0
+    muzik: duygusal
+    oyuncular:
+      tombik: {x: 330, y: 1390, yon: sag, olcek: 1.05}
+      pitir: {x: 780, y: 1205, yon: sol, olcek: 0.85, katman: on, z: 3000}
+    esyalar:
+      - {id: sofra, tur: sofra, x: 560, y: 1500, katman: on}
+      - {id: battaniye, tur: battaniye, x: 700, y: 1208, olcek: 0.45, renk: turuncu, katman: on, z: 1450}
+      - {id: kupa1, tur: kupa, x: 430, y: 1205, olcek: 0.6, katman: on, z: 2002}
+      - {id: kupa2, tur: kupa, x: 870, y: 1205, olcek: 0.5, katman: on, z: 2002}
+    olaylar:
+      - {t: 0.3, kim: pitir, eylem: ifade, ifade: mutlu}
+      - {t: 0.4, efekt: duman, kim: kupa1, sure: 2.0}
+      - {t: 0.8, kim: tombik, eylem: titre, sure: 2.4}
+      - {t: 0.8, kim: tombik, eylem: ifade, ifade: utangac}
+      - {t: 0.9, ses: titreme}
+      - {t: 1.8, kim: pitir, eylem: ifade, ifade: sasirmis, sure: 0.7}
+      - {t: 1.9, efekt: unlem, kim: pitir}
+      - {t: 2.7, kim: pitir, eylem: ifade, ifade: kararli}
+      - {t: 2.8, kim: battaniye, eylem: git, hedef: pitir.el, sure: 0.3}
+      - {t: 3.1, kim: pitir, eylem: al, esya: battaniye}
+      - {t: 3.2, kim: pitir, eylem: uc, hedef: [470, 1000], sure: 1.0}
+      - {t: 4.2, kim: pitir, eylem: birak, hedef: [330, 1395]}
+      - {t: 4.2, kim: battaniye, eylem: durum, acik: true}
+      - {t: 4.2, kim: battaniye, eylem: buyu, olcek: 0.85, sure: 0.3}
+      - {t: 4.4, ses: sicak}
+      - {t: 4.5, kim: tombik, eylem: ifade, ifade: sevgi}
+      - {t: 4.6, efekt: kalpler, kim: tombik}
+      - {t: 5.3, kim: pitir, eylem: uc, hedef: [450, 1140], sure: 0.6}
+      - {t: 5.9, kim: [tombik, pitir], eylem: saril, sure: 3.1}
+      - {t: 5.9, kamera: yakinlas, kim: tombik, olcek: 1.3, sure: 1.2}
