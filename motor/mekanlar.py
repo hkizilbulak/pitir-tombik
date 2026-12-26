@@ -505,7 +505,15 @@ def mutfak_arka(ctx):
             ctx.rectangle(x + 2, y + 2, 56, 56)
     renk(ctx, hx('#BDE0FE', 0.7))
     ctx.fill()
-    pencere(ctx, 380, 360, 320, 300, perde='#FFD23F')
+    if GOK_TONU['ton'] == 'gece':
+        pencere(ctx, 380, 360, 320, 300, '#1C2541', '#3A506B', perde='#FFD23F')
+        rr = random.Random(11)
+        for _ in range(14):
+            ctx.arc(rr.uniform(425, 655), rr.uniform(380, 560), rr.uniform(2, 4), 0, TAU)
+            renk(ctx, hx('#FFF3C4'))
+            ctx.fill()
+    else:
+        pencere(ctx, 380, 360, 320, 300, perde='#FFD23F')
     # raflar
     for y in (420, 640):
         yuvarlak_dikdortgen(ctx, 790, y, 250, 20, 6)
