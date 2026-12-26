@@ -15,4 +15,4 @@
 | 2026-12-24 | Kurabiye Sepeti | Buffer'da planlandı (YT 17:00, IG 19:00, TT 20:30) |
 | 2026-12-25 | Sıcacık Battaniye | Onay bekliyor (video hazır; YT 17:00, IG 19:00, TT 20:30 planlanacak) |
 | 2026-12-26 | Kaçan Top | Buffer'da planlandı (YT 11:00, IG 12:00, TT 10:00) |
-| 2026-12-27 | Uykusuz Pıtır | Onay bekliyor (video hazır; TT 10:00, YT 11:00, IG 12:00 planlanacak) |
+| 2026-12-27 | Uykusuz Pıtır | Buffer'da planlandı (YT 11:00, IG 12:00, TT 10:00) |
