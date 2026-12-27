@@ -16,3 +16,4 @@
 | 2026-12-25 | Sıcacık Battaniye | Onay bekliyor (video hazır; YT 17:00, IG 19:00, TT 20:30 planlanacak) |
 | 2026-12-26 | Kaçan Top | Buffer'da planlandı (YT 11:00, IG 12:00, TT 10:00) |
 | 2026-12-27 | Uykusuz Pıtır | Buffer'da planlandı (YT 11:00, IG 12:00, TT 10:00) |
+| 2026-12-28 | Uçurtma | Onay bekliyor (video hazır; YT 17:00, IG 19:00, TT 20:30 planlanacak) |

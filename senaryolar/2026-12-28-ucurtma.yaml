@@ -1,0 +1,140 @@
+# Pıtır & Tombik – Uçurtma
+# Koordinatlar: ekran 1080x1920, zemin y=1500. Zamanlar sahne başından saniye.
+# Rüzgârlı bir günde Tombik uçurtmasını bahçede havalandıracakken rüzgâr uçurtmayı kapar.
+# Uçurtma tepeyi aşar; Tombik zıplar ama yetişemez, rüzgâr Pıtır'ı da geri iter.
+# Orman açıklığında Pıtır uçurtmayı havada yakalar ve Tombik'e getirir. Ağaç evin önünde sofra, sarılma.
+baslik: Uçurtma
+kod: ucurtma
+tarih: 2026-12-28
+acilis_yazisi: true
+kucuk_resim: {sahne: 1, t: 3.9}
+
+metinler:
+  youtube_baslik: "Bu uçurtma çok inatçı! 🪁"
+  ozet_tr: "Rüzgârlı bir günde Tombik yeni uçurtmasını tam havalandıracakken bir esinti onu elinden kapıverir! Uçurtma tepeleri aşıp ormana kaçar… Minik ama cesur Pıtır onu yakalayabilecek mi? 🪁💨"
+  kanca_tr: "Rüzgâr esti, uçurtma kaçtı… Tombik peşinde! 🪁😂"
+  kanca_en: "One gust of wind and the kite was gone… Tombik gives chase! 🪁😂"
+  etiket_tr: "#uçurtma"
+  etiket_en: "#kite"
+
+sahneler:
+  # 1) Bahçe: Tombik uçurtmayla gelir, rüzgâr uçurtmayı kapar, Tombik koşar ve düşer
+  - mekan: bahce
+    sure: 9.0
+    muzik: neseli
+    hava: yapraklar
+    oyuncular:
+      tombik: {x: 230, y: 1500, yon: sag, olcek: 1.05}
+      pitir: {x: 960, y: 1500, yon: sol, olcek: 0.85}
+    esyalar:
+      - {id: ucurtma, tur: ucurtma, x: 330, y: 1250, olcek: 0.8, katman: on, z: 3000}
+    olaylar:
+      - {t: 0.0, kim: tombik, eylem: al, esya: ucurtma, ses: false}
+      - {t: 0.3, kim: tombik, eylem: yuru, hedef: [430, 1500], sure: 1.4, ifade: mutlu}
+      - {t: 0.5, kim: pitir, eylem: zipla, sure: 0.5, ifade: gulme}
+      - {t: 1.2, kim: pitir, eylem: salla, sure: 1.0}
+      - {t: 2.0, kim: tombik, eylem: zipla, sure: 0.5, ifade: gulme}
+      - {t: 2.8, efekt: ruzgar, x: 250, y: 1150, sure: 1.5}
+      - {t: 2.8, ses: ruzgar}
+      - {t: 3.1, kim: tombik, eylem: birak, esya: ucurtma, hedef: [820, 620], sure: 1.3}
+      - {t: 3.1, kim: ucurtma, eylem: dondur, derece: 25, sure: 1.3}
+      - {t: 3.1, kim: tombik, eylem: ifade, ifade: sasirmis, sure: 1.0}
+      - {t: 3.2, efekt: unlem, kim: tombik}
+      - {t: 3.3, kim: pitir, eylem: ifade, ifade: sasirmis, sure: 1.4}
+      - {t: 3.3, kim: pitir, eylem: bak, hedef: yukari}
+      - {t: 3.7, kim: pitir, eylem: uc, hedef: [930, 1080], sure: 0.7}
+      - {t: 3.6, kim: tombik, eylem: kos, hedef: [540, 1500], sure: 0.5, ifade: kararli}
+      - {t: 4.2, kim: tombik, eylem: dus, sure: 1.3}
+      - {t: 4.45, kamera: salla, guc: 12, sure: 0.4}
+      - {t: 4.4, kim: ucurtma, eylem: git, hedef: [1350, 420], sure: 2.0}
+      - {t: 5.5, efekt: yildizlar, kim: tombik}
+      - {t: 5.6, kim: tombik, eylem: ifade, ifade: uzgun}
+      - {t: 5.8, kim: pitir, eylem: ifade, ifade: kararli}
+      - {t: 6.0, kim: pitir, eylem: uc, hedef: [1350, 800], sure: 1.8}
+      - {t: 6.8, kim: tombik, eylem: ifade, ifade: kararli}
+      - {t: 7.0, kim: tombik, eylem: kos, hedef: [1400, 1500], sure: 1.7}
+
+  # 2) Tepe: uçurtma gökte süzülür; rüzgâr Pıtır'ı geri iter, Tombik zıplar ama kaçırır
+  - mekan: tepe
+    sure: 8.5
+    muzik: macera
+    oyuncular:
+      tombik: {x: -250, y: 1500, yon: sag, olcek: 1.05, ifade: kararli}
+      pitir: {x: -320, y: 800, yon: sag, olcek: 0.85, ifade: kararli}
+    esyalar:
+      - {id: ucurtma, tur: ucurtma, x: -150, y: 600, olcek: 0.8, aci: 0.3, katman: on, z: 3000}
+    olaylar:
+      - {t: 0.0, kim: ucurtma, eylem: git, hedef: [620, 520], sure: 2.0}
+      - {t: 0.0, kim: ucurtma, eylem: dondur, derece: -30, sure: 2.0}
+      - {t: 0.2, kim: pitir, eylem: uc, hedef: [330, 640], sure: 1.6}
+      - {t: 0.3, kim: tombik, eylem: kos, hedef: [300, 1500], sure: 1.5}
+      - {t: 2.0, efekt: ruzgar, x: 650, y: 650, sure: 1.4}
+      - {t: 2.0, ses: ruzgar}
+      - {t: 2.2, kim: pitir, eylem: uc, hedef: [140, 780], sure: 0.8, geri: true}
+      - {t: 2.2, kim: pitir, eylem: ifade, ifade: sasirmis, sure: 1.0}
+      - {t: 2.5, efekt: ter, kim: pitir}
+      - {t: 2.3, kim: ucurtma, eylem: git, hedef: [700, 920], sure: 1.0}
+      - {t: 2.6, kim: tombik, eylem: kos, hedef: [560, 1500], sure: 0.6}
+      - {t: 3.3, kim: tombik, eylem: zipla, sure: 0.7, yukseklik: 200}
+      - {t: 3.4, kim: ucurtma, eylem: git, hedef: [960, 640], sure: 0.7}
+      - {t: 4.0, kim: tombik, eylem: dus, sure: 1.3}
+      - {t: 4.25, kamera: salla, guc: 12, sure: 0.4}
+      - {t: 4.3, kim: pitir, eylem: ifade, ifade: gulme, sure: 1.0}
+      - {t: 5.0, kim: ucurtma, eylem: git, hedef: [1350, 1000], sure: 2.0}
+      - {t: 5.0, kim: pitir, eylem: ifade, ifade: kararli}
+      - {t: 5.2, kim: pitir, eylem: uc, hedef: [880, 700], sure: 1.2}
+      - {t: 5.5, efekt: yildizlar, kim: tombik}
+      - {t: 5.9, kim: tombik, eylem: ifade, ifade: kararli}
+      - {t: 6.2, kim: tombik, eylem: kos, hedef: [1400, 1500], sure: 1.8}
+      - {t: 6.5, kim: pitir, eylem: uc, hedef: [1350, 850], sure: 1.4}
+
+  # 3) Orman açıklığı: Pıtır uçurtmayı havada yakalar ve Tombik'e getirir; birlikte koşarlar
+  - mekan: orman_acikligi
+    sure: 8.5
+    muzik: komik
+    oyuncular:
+      tombik: {x: -250, y: 1500, yon: sag, olcek: 1.05, ifade: kararli}
+      pitir: {x: -320, y: 850, yon: sag, olcek: 0.85, ifade: kararli}
+    esyalar:
+      - {id: ucurtma, tur: ucurtma, x: -150, y: 900, olcek: 0.8, aci: 0.2, katman: on, z: 3000}
+    olaylar:
+      - {t: 0.0, kim: ucurtma, eylem: git, hedef: [600, 1050], sure: 1.8}
+      - {t: 0.0, kim: ucurtma, eylem: dondur, derece: -10, sure: 1.8}
+      - {t: 0.1, kim: pitir, eylem: uc, hedef: [520, 1000], sure: 1.8}
+      - {t: 0.5, kim: tombik, eylem: kos, hedef: [260, 1500], sure: 1.4}
+      - {t: 1.9, kim: pitir, eylem: al, esya: ucurtma}
+      - {t: 1.9, efekt: parilti, x: 600, y: 1000, sure: 0.8}
+      - {t: 2.0, kim: pitir, eylem: ifade, ifade: gulme, sure: 1.4}
+      - {t: 2.1, kim: tombik, eylem: ifade, ifade: sasirmis, sure: 0.9}
+      - {t: 2.6, kim: pitir, eylem: uc, hedef: {kim: tombik, dx: 170, dy: -330}, sure: 1.0, yon: sol}
+      - {t: 3.7, kim: pitir, eylem: birak, esya: ucurtma, hedef: tombik.el, sure: 0.3}
+      - {t: 4.0, kim: tombik, eylem: al, esya: ucurtma}
+      - {t: 4.0, kim: tombik, eylem: ifade, ifade: sevgi, sure: 1.6}
+      - {t: 4.2, efekt: kalpler, kim: tombik}
+      - {t: 4.3, kim: pitir, eylem: kon, hedef: [640, 1500], sure: 0.7}
+      - {t: 5.2, kim: [tombik, pitir], eylem: sevin, sure: 1.2, ifade: gulme}
+      - {t: 6.5, kim: tombik, eylem: kos, hedef: [1400, 1500], sure: 1.7}
+      - {t: 6.6, kim: pitir, eylem: uc, hedef: [1350, 1100], sure: 1.5}
+
+  # 4) Ağaç ev, akşam: sofrada uçurtma da var; Pıtır uçup Tombik'e sarılır
+  - mekan: agac_ev
+    sure: 8.0
+    muzik: duygusal
+    ton: aksam
+    oyuncular:
+      tombik: {x: 330, y: 1390, yon: sag, olcek: 1.05}
+      pitir: {x: 720, y: 1205, yon: sol, olcek: 0.85, katman: on, z: 3000}
+    esyalar:
+      - {id: sofra, tur: sofra, x: 560, y: 1500, katman: on}
+      - {id: ucurtma, tur: ucurtma, x: 880, y: 1205, olcek: 0.55, aci: 0.15, katman: on, z: 1999}
+      - {id: kurabiye, tur: kurabiye, x: 570, y: 1205, olcek: 0.6, katman: on, z: 2001}
+      - {id: kupa, tur: kupa, x: 420, y: 1205, olcek: 0.6, katman: on, z: 2001}
+    olaylar:
+      - {t: 0.4, efekt: duman, kim: kupa, sure: 2.0}
+      - {t: 0.5, kim: tombik, eylem: ifade, ifade: gulme, sure: 2.4}
+      - {t: 0.6, efekt: notalar, kim: tombik, sure: 1.8}
+      - {t: 1.8, kim: pitir, eylem: bak, hedef: ucurtma}
+      - {t: 2.5, kim: [tombik, pitir], eylem: sevin, sure: 1.3}
+      - {t: 4.0, kim: pitir, eylem: uc, hedef: [450, 1140], sure: 0.8}
+      - {t: 4.9, kim: [tombik, pitir], eylem: saril, sure: 2.8}
+      - {t: 4.9, kamera: yakinlas, kim: tombik, olcek: 1.3, sure: 1.2}
