@@ -1,0 +1,156 @@
+# Pıtır & Tombik – Saklambaç
+# Koordinatlar: ekran 1080x1920, zemin y=1500. Zamanlar sahne başından saniye.
+# Tombik gözlerini kapayıp sayar; Pıtır sepete saklanır, Tombik ters yöne bakar.
+# Çayırda kovaya saklanan Pıtır'a Tombik atlar ama kova kafasına geçer.
+# Köprüde Tombik her yere bakar; Pıtır meğer başının üstündedir. Tombik üzülünce Pıtır kendini gösterir.
+# Akşam sofrada sıra Tombik'te: koca ayı minicik bir çiçeğin arkasına saklanmaya çalışır. Sarılma.
+baslik: Saklambaç
+kod: saklambac
+tarih: 2026-12-29
+acilis_yazisi: true
+kucuk_resim: {sahne: 3, t: 3.6}
+
+metinler:
+  youtube_baslik: "Minik kuş nereye saklandı? 🙈"
+  ozet_tr: "Pıtır ile Tombik saklambaç oynuyor! Minik Pıtır sepete, kovaya, hatta… Tombik'in tepesine saklanır! Sakar Tombik arkadaşını bulabilecek mi? 🙈😂"
+  kanca_tr: "Tombik her yere baktı… bir tek başının üstüne bakmadı! 🙈😂"
+  kanca_en: "Tombik looked everywhere… except on top of his own head! 🙈😂"
+  etiket_tr: "#saklambaç"
+  etiket_en: "#hideandseek"
+
+sahneler:
+  # 1) Orman açıklığı: Tombik sayar, Pıtır sepete saklanır, Tombik ters yöne bakar
+  - mekan: orman_acikligi
+    sure: 8.5
+    muzik: neseli
+    oyuncular:
+      tombik: {x: 380, y: 1500, yon: sag, olcek: 1.05}
+      pitir: {x: 620, y: 1500, yon: sol, olcek: 0.85}
+    esyalar:
+      - {id: sepet, tur: sepet, x: 870, y: 1500, olcek: 1.3, katman: on, z: 3000}
+    olaylar:
+      - {t: 0.3, kim: tombik, eylem: ifade, ifade: uyu, sure: 2.6}
+      - {t: 0.3, kim: tombik, eylem: egil, sure: 2.6}
+      - {t: 0.4, kim: pitir, eylem: ifade, ifade: gulme, sure: 1.6}
+      - {t: 0.6, kim: pitir, eylem: zipla, sure: 0.45, yukseklik: 70}
+      - {t: 1.2, kim: pitir, eylem: uc, hedef: [870, 1230], sure: 0.8}
+      - {t: 2.05, kim: pitir, eylem: uc, hedef: [870, 1500], sure: 0.35}
+      - {t: 2.45, kim: pitir, eylem: gizle}
+      - {t: 3.0, kim: tombik, eylem: ifade, ifade: kararli}
+      - {t: 3.0, efekt: soru, kim: tombik}
+      - {t: 3.4, kim: tombik, eylem: yuru, hedef: [180, 1500], sure: 1.3}
+      - {t: 3.8, kim: pitir, eylem: goster}
+      - {t: 3.8, kim: pitir, eylem: uc, hedef: [870, 1410], sure: 0.3}
+      - {t: 3.9, kim: pitir, eylem: ifade, ifade: gulme, sure: 1.2}
+      - {t: 4.0, efekt: notalar, kim: pitir, sure: 1.0}
+      - {t: 4.9, kim: tombik, eylem: don, yon: sag}
+      - {t: 4.9, kim: pitir, eylem: uc, hedef: [870, 1500], sure: 0.2}
+      - {t: 5.1, kim: pitir, eylem: gizle}
+      - {t: 5.1, kim: tombik, eylem: ifade, ifade: sasirmis, sure: 1.0}
+      - {t: 5.2, efekt: soru, kim: tombik}
+      - {t: 6.2, kim: pitir, eylem: goster}
+      - {t: 6.2, kim: pitir, eylem: uc, hedef: [1350, 900], sure: 1.2}
+      - {t: 6.3, kim: pitir, eylem: ifade, ifade: gulme}
+      - {t: 6.4, efekt: unlem, kim: tombik}
+      - {t: 6.4, kim: tombik, eylem: ifade, ifade: sasirmis, sure: 0.6}
+      - {t: 7.0, kim: tombik, eylem: kos, hedef: [1400, 1500], sure: 1.3, ifade: kararli}
+
+  # 2) Çayır: Pıtır kovaya saklanır; Tombik atlar, Pıtır kaçar, kova Tombik'in kafasına geçer
+  - mekan: cayir
+    sure: 8.5
+    muzik: komik
+    oyuncular:
+      tombik: {x: -200, y: 1500, yon: sag, olcek: 1.05}
+      pitir: {x: 770, y: 1500, yon: sol, olcek: 0.85}
+    esyalar:
+      - {id: kova, tur: kova, x: 770, y: 1500, olcek: 1.5, renk: kirmizi, katman: on, z: 3000}
+    olaylar:
+      - {t: 0.0, kim: pitir, eylem: gizle}
+      - {t: 0.2, kim: tombik, eylem: yuru, hedef: [380, 1500], sure: 2.0, ifade: utangac}
+      - {t: 2.3, kim: pitir, eylem: goster}
+      - {t: 2.3, kim: pitir, eylem: uc, hedef: [770, 1370], sure: 0.3}
+      - {t: 2.4, kim: pitir, eylem: ifade, ifade: gulme, sure: 0.8}
+      - {t: 2.5, efekt: unlem, kim: tombik}
+      - {t: 2.5, kim: tombik, eylem: ifade, ifade: kararli}
+      - {t: 3.2, kim: tombik, eylem: zipla, hedef: [600, 1500], sure: 0.8, yukseklik: 260}
+      - {t: 3.3, kim: pitir, eylem: uc, hedef: [880, 900], sure: 0.5}
+      - {t: 3.4, kim: pitir, eylem: ifade, ifade: sasirmis, sure: 0.6}
+      - {t: 3.95, kim: kova, eylem: firlat, hedef: [1000, 1500], yukseklik: 320, sure: 0.8, donme: 3.14}
+      - {t: 4.0, kim: tombik, eylem: dus, sure: 1.3}
+      - {t: 4.1, kamera: salla, guc: 12, sure: 0.4}
+      - {t: 4.4, kim: pitir, eylem: ifade, ifade: gulme, sure: 1.8}
+      - {t: 4.6, efekt: yildizlar, kim: tombik}
+      - {t: 4.7, efekt: notalar, kim: pitir, sure: 1.2}
+      - {t: 4.75, ses: gum}
+      - {t: 6.1, kim: tombik, eylem: ifade, ifade: utangac, sure: 0.8}
+      - {t: 6.2, efekt: ter, kim: tombik}
+      - {t: 6.4, kim: pitir, eylem: uc, hedef: [1350, 1000], sure: 1.2}
+      - {t: 6.9, kim: tombik, eylem: ifade, ifade: kararli}
+      - {t: 7.0, kim: tombik, eylem: kos, hedef: [1400, 1500], sure: 1.3}
+
+  # 3) Dere köprüsü: Tombik her yere bakar; Pıtır başının üstündedir. Tombik üzülünce Pıtır kendini gösterir
+  - mekan: dere_koprusu
+    sure: 9.0
+    muzik: sakin
+    oyuncular:
+      tombik: {x: -200, y: 1500, yon: sag, olcek: 1.05, ifade: kararli}
+      pitir: {x: -200, y: 700, yon: sag, olcek: 0.85}
+    olaylar:
+      - {t: 0.0, kim: tombik, eylem: kos, hedef: [420, 1500], sure: 1.2}
+      - {t: 1.2, kim: tombik, eylem: kay, hedef: [540, 1500], sure: 0.5}
+      - {t: 1.8, kim: tombik, eylem: bak, hedef: asagi}
+      - {t: 1.9, efekt: soru, kim: tombik}
+      - {t: 1.5, kim: pitir, eylem: uc, hedef: tombik.bas, sure: 1.2}
+      - {t: 1.6, kim: pitir, eylem: ifade, ifade: gulme}
+      - {t: 2.7, kim: pitir, eylem: bin, uzerine: tombik}
+      - {t: 3.1, kim: tombik, eylem: bak, hedef: null}
+      - {t: 3.1, kim: tombik, eylem: don, yon: sol}
+      - {t: 3.35, kim: pitir, eylem: don, yon: sol}
+      - {t: 4.1, kim: tombik, eylem: don, yon: sag}
+      - {t: 4.35, kim: pitir, eylem: don, yon: sag}
+      - {t: 4.5, efekt: soru, kim: tombik}
+      - {t: 5.0, kim: tombik, eylem: ifade, ifade: uzgun}
+      - {t: 5.2, kim: tombik, eylem: otur}
+      - {t: 5.4, kim: pitir, eylem: ifade, ifade: uzgun, sure: 0.6}
+      - {t: 6.0, kim: pitir, eylem: ifade, ifade: sevgi}
+      - {t: 6.1, kim: pitir, eylem: in, hedef: [720, 1500], sure: 0.5}
+      - {t: 6.7, kim: pitir, eylem: don, yon: sol}
+      - {t: 6.7, kim: pitir, eylem: salla, sure: 1.0}
+      - {t: 6.9, kim: tombik, eylem: ifade, ifade: sasirmis, sure: 0.6}
+      - {t: 6.9, efekt: unlem, kim: tombik}
+      - {t: 7.5, kim: tombik, eylem: kalk}
+      - {t: 7.5, kim: tombik, eylem: ifade, ifade: gulme}
+      - {t: 7.6, kim: [tombik, pitir], eylem: sevin, sure: 0.9}
+      - {t: 7.6, efekt: kalpler, kim: pitir}
+
+  # 4) Ağaç ev, akşam: sıra Tombik'te – koca ayı minicik çiçeğin arkasına saklanır; sofrada sarılma
+  - mekan: agac_ev
+    sure: 8.5
+    muzik: duygusal
+    ton: aksam
+    oyuncular:
+      tombik: {x: 330, y: 1390, yon: sag, olcek: 1.05}
+      pitir: {x: 720, y: 1205, yon: sol, olcek: 0.85, katman: on, z: 3000}
+    esyalar:
+      - {id: sofra, tur: sofra, x: 560, y: 1500, katman: on}
+      - {id: kurabiye, tur: kurabiye, x: 560, y: 1205, olcek: 0.6, katman: on, z: 2001}
+      - {id: kupa, tur: kupa, x: 890, y: 1205, olcek: 0.6, katman: on, z: 2001}
+      - {id: cicek, tur: cicek, x: 225, y: 1520, olcek: 1.5, katman: on, z: 3100}
+    olaylar:
+      - {t: 0.3, kim: pitir, eylem: ifade, ifade: uyu, sure: 2.3}
+      - {t: 0.4, kim: tombik, eylem: ifade, ifade: utangac}
+      - {t: 0.5, kim: tombik, eylem: yuru, hedef: [215, 1500], sure: 1.2}
+      - {t: 1.8, kim: tombik, eylem: egil, sure: 1.4}
+      - {t: 2.0, efekt: ter, kim: tombik}
+      - {t: 2.6, kim: pitir, eylem: bak, hedef: tombik}
+      - {t: 2.7, efekt: unlem, kim: pitir}
+      - {t: 2.9, kim: pitir, eylem: ifade, ifade: gulme, sure: 1.8}
+      - {t: 3.0, efekt: notalar, kim: pitir, sure: 1.2}
+      - {t: 3.3, kim: tombik, eylem: ifade, ifade: utangac, sure: 0.6}
+      - {t: 3.9, kim: tombik, eylem: yuru, hedef: [330, 1390], sure: 1.0, ifade: gulme}
+      - {t: 4.9, kim: pitir, eylem: bak, hedef: null}
+      - {t: 5.0, kim: [tombik, pitir], eylem: sevin, sure: 1.0}
+      - {t: 5.0, efekt: duman, kim: kupa, sure: 2.0}
+      - {t: 6.0, kim: pitir, eylem: uc, hedef: [450, 1140], sure: 0.7}
+      - {t: 6.8, kim: [tombik, pitir], eylem: saril, sure: 1.6}
+      - {t: 6.8, kamera: yakinlas, kim: tombik, olcek: 1.3, sure: 1.2}
