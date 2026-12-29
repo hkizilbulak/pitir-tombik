@@ -1,0 +1,146 @@
+# Pıtır & Tombik – Buz Pateni
+# Koordinatlar: ekran 1080x1920, zemin y=1500. Zamanlar sahne başından saniye.
+# Pıtır, Tombik'i gölete kaymaya çağırır. Tombik iki kez düşer; Pıtır önünden uçarak ona yol
+# gösterir. Tombik sonunda kaymayı öğrenir ama duramaz: gölden çıkıp karlı tepeye kadar kayar,
+# kafasında kar topuyla kalır. Evde sıcak süt, kurabiye ve sarılma.
+baslik: Buz Pateni
+kod: buz-pateni
+tarih: 2026-12-30
+acilis_yazisi: true
+kucuk_resim: {sahne: 3, t: 3.0}
+
+metinler:
+  youtube_baslik: "Ayı ilk kez buzda kayarsa… ⛸️"
+  ozet_tr: "Pıtır, Tombik'i donmuş gölette kaymaya çağırır. Tombik'in ayakları bir türlü buzda durmaz… Minik Pıtır ona yol gösterince Tombik kaymayı öğrenir, ama durmayı öğrenmeyi unutur! ⛸️❄️"
+  kanca_tr: "Tombik kaymayı öğrendi… ama durmayı unuttu 😂⛸️"
+  kanca_en: "Tombik learned to skate… but forgot how to stop 😂⛸️"
+  etiket_tr: "#buzpateni"
+  etiket_en: "#iceskating"
+
+sahneler:
+  # 1) Mutfak: Pıtır heyecanla gelir, Tombik'i gölete çağırır, ikisi koşarak çıkar
+  - mekan: mutfak
+    sure: 7.5
+    muzik: neseli
+    oyuncular:
+      tombik: {x: 330, y: 1500, yon: sag, olcek: 1.05}
+      pitir: {x: 1250, y: 950, yon: sol, olcek: 0.85}
+    olaylar:
+      - {t: 0.3, kim: tombik, eylem: ifade, ifade: mutlu}
+      - {t: 0.4, kim: pitir, eylem: kon, hedef: [760, 1500], sure: 1.4}
+      - {t: 1.9, kim: pitir, eylem: zipla, sure: 0.4, yukseklik: 80}
+      - {t: 1.9, kim: pitir, eylem: ifade, ifade: gulme}
+      - {t: 1.9, efekt: unlem, kim: pitir}
+      - {t: 2.4, kim: pitir, eylem: kay, hedef: [880, 1500], sure: 0.7}
+      - {t: 3.1, kim: pitir, eylem: kay, hedef: [740, 1500], sure: 0.7, geri: true}
+      - {t: 2.5, kim: tombik, eylem: ifade, ifade: sasirmis, sure: 1.2}
+      - {t: 2.6, efekt: soru, kim: tombik}
+      - {t: 3.9, efekt: ampul, kim: tombik}
+      - {t: 4.0, kim: tombik, eylem: sevin, sure: 1.0}
+      - {t: 4.0, kim: tombik, eylem: ifade, ifade: gulme}
+      - {t: 5.2, kim: pitir, eylem: uc, hedef: [1300, 1000], sure: 1.4}
+      - {t: 5.4, kim: tombik, eylem: kos, hedef: [1350, 1500], sure: 1.6}
+
+  # 2) Donmuş gölet: Pıtır zarifçe kayar, Tombik iki kez düşer; Pıtır önden uçup yol gösterir
+  - mekan: donmus_golet
+    hava: kar
+    sure: 10.5
+    muzik: komik
+    oyuncular:
+      pitir: {x: -150, y: 1500, yon: sag, olcek: 0.85}
+      tombik: {x: -260, y: 1500, yon: sag, olcek: 1.05}
+    olaylar:
+      - {t: 0.0, kim: pitir, eylem: kay, hedef: [820, 1500], sure: 1.6}
+      - {t: 0.4, efekt: notalar, kim: pitir, sure: 1.2}
+      - {t: 1.6, kim: pitir, eylem: ifade, ifade: gulme}
+      - {t: 1.7, kim: pitir, eylem: don, yon: sol}
+      - {t: 0.6, kim: tombik, eylem: yuru, hedef: [230, 1500], sure: 1.2, ifade: kararli}
+      - {t: 1.9, kim: tombik, eylem: kay, hedef: [360, 1500], sure: 0.6, ifade: korkmus}
+      - {t: 2.0, efekt: ter, kim: tombik}
+      - {t: 2.55, kim: tombik, eylem: dus, sure: 1.1}
+      - {t: 2.6, kamera: salla, guc: 12, sure: 0.4}
+      - {t: 3.4, efekt: yildizlar, kim: tombik}
+      - {t: 3.0, kim: pitir, eylem: ifade, ifade: sasirmis, sure: 0.8}
+      - {t: 4.0, kim: tombik, eylem: ifade, ifade: kararli}
+      - {t: 4.2, kim: tombik, eylem: kay, hedef: [470, 1500], sure: 0.5, ifade: korkmus}
+      - {t: 4.75, kim: tombik, eylem: dus, sure: 1.1}
+      - {t: 4.8, kamera: salla, guc: 12, sure: 0.4}
+      - {t: 5.5, kim: tombik, eylem: ifade, ifade: uzgun, sure: 0.9}
+      - {t: 5.0, kim: pitir, eylem: ifade, ifade: gulme, sure: 0.8}
+      - {t: 5.9, kim: pitir, eylem: ifade, ifade: kararli}
+      - {t: 5.9, efekt: ampul, kim: pitir}
+      - {t: 6.4, kim: pitir, eylem: uc, hedef: [680, 1180], sure: 0.7}
+      - {t: 7.1, kim: pitir, eylem: salla, sure: 0.6}
+      - {t: 7.1, kim: tombik, eylem: ifade, ifade: mutlu}
+      - {t: 7.6, kim: pitir, eylem: uc, hedef: [900, 1150], sure: 1.6}
+      - {t: 7.7, kim: tombik, eylem: kay, hedef: [760, 1500], sure: 1.6, ifade: gulme}
+      - {t: 8.0, efekt: notalar, kim: tombik, sure: 1.2}
+      - {t: 9.3, kim: tombik, eylem: ifade, ifade: korkmus}
+      - {t: 9.3, efekt: unlem, kim: tombik}
+      - {t: 9.4, kim: tombik, eylem: kay, hedef: [1450, 1500], sure: 0.9}
+      - {t: 9.4, efekt: ruzgar, kim: tombik}
+      - {t: 9.4, kim: pitir, eylem: ifade, ifade: sasirmis}
+      - {t: 9.6, kim: pitir, eylem: uc, hedef: [1350, 1100], sure: 0.8}
+
+  # 3) Kızak yokuşu: Tombik duramaz, yokuştan kayıp düşer; kalkınca başında kar topu
+  - mekan: kizak_yokusu
+    hava: kar
+    sure: 8.0
+    muzik: komik
+    oyuncular:
+      tombik: {x: -260, y: 1410, yon: sag, olcek: 1.05, ifade: korkmus}
+      pitir: {x: -420, y: 1100, yon: sag, olcek: 0.85}
+    esyalar:
+      - {id: kar, tur: kar_topu, x: 680, y: 1500, olcek: 2.2}
+    olaylar:
+      - {t: 0.0, kim: tombik, eylem: kay, hedef: [480, 1410], sure: 1.0}
+      - {t: 1.0, kim: tombik, eylem: zipla, hedef: [560, 1500], sure: 0.25}
+      - {t: 0.1, efekt: ruzgar, kim: tombik}
+      - {t: 0.2, efekt: unlem, kim: tombik}
+      - {t: 1.25, kim: tombik, eylem: dus, sure: 1.2}
+      - {t: 1.3, kamera: salla, guc: 16, sure: 0.5}
+      - {t: 1.3, efekt: toz, renk: '#FFFFFF', x: 640, y: 1460, sure: 1.0}
+      - {t: 1.3, kim: kar, eylem: firlat, hedef: tombik.bas, yukseklik: 300, sure: 0.8}
+      - {t: 2.1, ses: boing}
+      - {t: 0.6, kim: pitir, eylem: uc, hedef: [860, 1150], sure: 1.8}
+      - {t: 2.6, kim: tombik, eylem: ifade, ifade: sasirmis, sure: 1.2}
+      - {t: 2.7, efekt: yildizlar, kim: tombik}
+      - {t: 3.0, kim: pitir, eylem: ifade, ifade: gulme, sure: 1.4}
+      - {t: 3.9, kim: tombik, eylem: ifade, ifade: gulme, sure: 1.4}
+      - {t: 4.0, efekt: notalar, kim: pitir, sure: 1.2}
+      - {t: 4.8, kim: kar, eylem: firlat, hedef: [1300, 1500], yukseklik: 200, sure: 0.8}
+      - {t: 4.8, kim: tombik, eylem: titre, sure: 1.2}
+      - {t: 4.9, ses: titreme}
+      - {t: 5.5, kim: pitir, eylem: uc, hedef: tombik.bas, sure: 0.8}
+      - {t: 6.3, kim: pitir, eylem: bin, uzerine: tombik}
+      - {t: 6.3, kim: tombik, eylem: ifade, ifade: sevgi}
+      - {t: 6.4, efekt: kalpler, kim: tombik}
+      - {t: 6.6, kim: tombik, eylem: yuru, hedef: [1350, 1500], sure: 1.6}
+
+  # 4) Şömineli oda: sıcak süt ve kurabiye; Tombik eliyle "kayma" taklidi, kahkaha ve sarılma
+  - mekan: somine_odasi
+    sure: 9.0
+    muzik: duygusal
+    oyuncular:
+      tombik: {x: 330, y: 1390, yon: sag, olcek: 1.05}
+      pitir: {x: 780, y: 1205, yon: sol, olcek: 0.85, katman: on, z: 3000}
+    esyalar:
+      - {id: sofra, tur: sofra, x: 560, y: 1500, katman: on}
+      - {id: kupa1, tur: kupa, x: 430, y: 1205, olcek: 0.6, katman: on, z: 2002}
+      - {id: kupa2, tur: kupa, x: 880, y: 1205, olcek: 0.5, katman: on, z: 2002}
+      - {id: kurabiye, tur: kurabiye, x: 640, y: 1205, olcek: 0.5, katman: on, z: 2001}
+    olaylar:
+      - {t: 0.3, kim: [tombik, pitir], eylem: ifade, ifade: mutlu}
+      - {t: 0.4, efekt: duman, kim: kupa1, sure: 2.2}
+      - {t: 0.4, efekt: duman, kim: kupa2, sure: 2.2}
+      - {t: 1.0, kim: pitir, eylem: kay, hedef: [700, 1205], sure: 0.6}
+      - {t: 1.6, kim: pitir, eylem: kay, hedef: [800, 1205], sure: 0.6, geri: true}
+      - {t: 1.2, kim: tombik, eylem: ifade, ifade: gulme, sure: 1.6}
+      - {t: 2.4, kim: tombik, eylem: salla, sure: 1.0}
+      - {t: 2.4, efekt: ruzgar, kim: tombik}
+      - {t: 3.4, kim: [tombik, pitir], eylem: ifade, ifade: gulme, sure: 1.6}
+      - {t: 3.5, kim: [tombik, pitir], eylem: sevin, sure: 1.2}
+      - {t: 3.6, efekt: notalar, kim: tombik, sure: 1.4}
+      - {t: 5.0, kim: pitir, eylem: uc, hedef: [450, 1140], sure: 0.7}
+      - {t: 5.8, kim: [tombik, pitir], eylem: saril, sure: 3.2}
+      - {t: 5.8, kamera: yakinlas, kim: tombik, olcek: 1.3, sure: 1.2}
