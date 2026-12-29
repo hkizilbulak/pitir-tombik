@@ -18,4 +18,4 @@
 | 2026-12-27 | Uykusuz Pıtır | Buffer'da planlandı (YT 11:00, IG 12:00, TT 10:00) |
 | 2026-12-28 | Uçurtma | Buffer'da planlandı (YT 17:00, IG 19:00, TT 20:30) |
 | 2026-12-29 | Saklambaç | Buffer'da planlandı (YT 17:00, IG 19:00, TT 20:30) |
-| 2026-12-30 | Buz Pateni | Onay bekliyor (video hazır; YT 17:00, IG 19:00, TT 20:30 planlanacak) |
+| 2026-12-30 | Buz Pateni | Buffer'da planlandı (YT 17:00, IG 19:00, TT 20:30) |
