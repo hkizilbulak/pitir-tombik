@@ -1,0 +1,161 @@
+# Pıtır & Tombik – İlk Gün Doğumu
+# Koordinatlar: ekran 1080x1920, zemin y=1500. Zamanlar sahne başından saniye.
+# Yeni yılın ilk sabahı, gün doğmadan. Pıtır yeni yılın ilk güneşini izlemek için Tombik'i uyandırır;
+# Tombik yataktan fırlayıp düşer. Ormanda koşarken soluğu kesilen Tombik'i minik Pıtır cesurca iter,
+# Tombik kayarak fırlar. Ay ışığında sahilde beklerken Tombik oturduğu yerde yine uyur; Pıtır dumanı
+# tüten kakao kupasını burnuna tutarak onu uyandırır. Gün batımı tepesinde yeni yılın ilk güneşi doğar;
+# sofrada kahvaltı ve sarılma.
+baslik: İlk Gün Doğumu
+kod: ilk-gun-dogumu
+tarih: 2027-01-01
+acilis_yazisi: true
+kucuk_resim: {sahne: 2, t: 3.9}
+
+metinler:
+  youtube_baslik: "Yeni yılın ilk güneşine yetişebilecekler mi? 🌅"
+  ozet_tr: "Yeni yılın ilk sabahı! Minik Pıtır ilk gün doğumunu izlemek için uykucu Tombik'i uyandırır ama yol boyunca Tombik'in uykusu bir türlü geçmez 😂 Sonunda ikisi birlikte yeni yılın ilk güneşini karşılar. Mutlu yıllar! 🌅💙"
+  kanca_tr: "Yeni yılın ilk güneşi doğuyor… ama Tombik hâlâ uyuyor 😴🌅"
+  kanca_en: "The first sunrise of the new year is coming… but Tombik is still asleep 😴🌅"
+  etiket_tr: "#yeniyıl"
+  etiket_en: "#happynewyear"
+
+sahneler:
+  # 1) Ağaç ev (gece, şafaktan önce): Tombik uyuyor; Pıtır başına konar, Tombik fırlayıp düşer
+  - mekan: agac_ev
+    ton: gece
+    sure: 8.0
+    muzik: komik
+    oyuncular:
+      tombik: {x: 400, y: 1500, yon: sag, olcek: 1.05}
+      pitir: {x: 1300, y: 1050, yon: sol, olcek: 0.85}
+    esyalar:
+      - {id: kupa, tur: kupa, x: 640, y: 1500, olcek: 0.5}
+    olaylar:
+      - {t: 0.0, kim: tombik, eylem: uyu, sure: 3.7}
+      - {t: 0.2, efekt: zzz, kim: tombik, sure: 3.2}
+      - {t: 0.0, kim: pitir, eylem: kon, hedef: [800, 1500], sure: 1.3, ifade: mutlu}
+      - {t: 1.4, kim: pitir, eylem: salla, sure: 0.8}
+      - {t: 2.2, kim: pitir, eylem: zipla, sure: 0.4, yukseklik: 80}
+      - {t: 2.6, efekt: soru, kim: pitir}
+      - {t: 2.6, kim: pitir, eylem: ifade, ifade: kararli}
+      - {t: 2.8, kim: pitir, eylem: uc, hedef: tombik.bas, sure: 0.7}
+      - {t: 3.5, kim: pitir, eylem: bin, uzerine: tombik}
+      - {t: 3.7, kim: tombik, eylem: ifade, ifade: sasirmis, sure: 0.9}
+      - {t: 3.7, efekt: unlem, kim: tombik}
+      - {t: 3.7, kim: pitir, eylem: in}
+      - {t: 3.75, kim: tombik, eylem: zipla, sure: 0.5, yukseklik: 140}
+      - {t: 3.9, kim: pitir, eylem: uc, hedef: [780, 1100], sure: 0.6}
+      - {t: 4.3, kim: tombik, eylem: dus, sure: 1.1}
+      - {t: 4.35, kamera: salla, guc: 12, sure: 0.4}
+      - {t: 4.6, kim: pitir, eylem: ifade, ifade: gulme, sure: 1.0}
+      - {t: 5.5, kim: tombik, eylem: ifade, ifade: utangac, sure: 0.6}
+      - {t: 5.6, kim: pitir, eylem: salla, sure: 0.6}
+      - {t: 6.1, efekt: ampul, kim: tombik}
+      - {t: 6.1, kim: kupa, eylem: git, hedef: tombik.el, sure: 0.3}
+      - {t: 6.4, kim: tombik, eylem: al, esya: kupa}
+      - {t: 6.4, kim: tombik, eylem: ifade, ifade: kararli}
+      - {t: 6.6, kim: tombik, eylem: kos, hedef: [1350, 1500], sure: 1.1}
+      - {t: 6.6, kim: pitir, eylem: uc, hedef: [1350, 1000], sure: 1.0}
+
+  # 2) Orman açıklığı (gece): Tombik'in soluğu kesilir; minik Pıtır arkadan iter, Tombik kayarak fırlar
+  - mekan: orman_acikligi
+    ton: gece
+    sure: 8.0
+    muzik: komik
+    oyuncular:
+      tombik: {x: -250, y: 1500, yon: sag, olcek: 1.05}
+      pitir: {x: -420, y: 1050, yon: sag, olcek: 0.85}
+    esyalar:
+      - {id: kupa, tur: kupa, x: -250, y: 1400, olcek: 0.5}
+    olaylar:
+      - {t: 0.0, kim: tombik, eylem: al, esya: kupa, ses: false}
+      - {t: 0.0, kim: tombik, eylem: kos, hedef: [400, 1500], sure: 1.5, ifade: kararli}
+      - {t: 0.1, kim: pitir, eylem: uc, hedef: [700, 1050], sure: 1.4}
+      - {t: 1.6, kim: tombik, eylem: ifade, ifade: uzgun}
+      - {t: 1.6, kim: tombik, eylem: titre, sure: 0.9}
+      - {t: 1.7, efekt: ter, kim: tombik}
+      - {t: 2.0, kim: pitir, eylem: don, yon: sol}
+      - {t: 2.0, kim: pitir, eylem: ifade, ifade: sasirmis, sure: 0.5}
+      - {t: 2.5, kim: pitir, eylem: ifade, ifade: kararli}
+      - {t: 2.5, kim: pitir, eylem: uc, hedef: [190, 1330], sure: 0.8}
+      - {t: 3.3, kim: pitir, eylem: don, yon: sag}
+      - {t: 3.4, kim: pitir, eylem: uc, hedef: [290, 1330], sure: 0.25}
+      - {t: 3.65, ses: boing}
+      - {t: 3.65, kim: tombik, eylem: kay, hedef: [820, 1500], sure: 0.8, ifade: sasirmis}
+      - {t: 3.7, efekt: ruzgar, kim: tombik, sure: 0.9}
+      - {t: 3.8, kim: pitir, eylem: ifade, ifade: gulme}
+      - {t: 4.5, kim: tombik, eylem: dondur, derece: 360, sure: 0.6}
+      - {t: 4.6, efekt: yildizlar, kim: tombik}
+      - {t: 5.2, kim: tombik, eylem: ifade, ifade: gulme}
+      - {t: 5.2, kim: pitir, eylem: uc, hedef: [600, 1080], sure: 0.7}
+      - {t: 5.9, kim: [tombik, pitir], eylem: zipla, sure: 0.45, yukseklik: 70}
+      - {t: 6.0, efekt: notalar, kim: tombik, sure: 1.0}
+      - {t: 6.6, kim: tombik, eylem: kos, hedef: [1350, 1500], sure: 1.0}
+      - {t: 6.6, kim: pitir, eylem: uc, hedef: [1350, 1000], sure: 0.9}
+
+  # 3) Sahil (gece, ay ışığı): beklerken Tombik oturduğu yerde uyur; Pıtır dumanı tüten kupayla uyandırır
+  - mekan: sahil
+    ton: gece
+    sure: 9.0
+    muzik: sakin
+    oyuncular:
+      tombik: {x: -250, y: 1500, yon: sag, olcek: 1.05}
+      pitir: {x: -420, y: 1050, yon: sag, olcek: 0.85}
+    esyalar:
+      - {id: kupa, tur: kupa, x: -250, y: 1400, olcek: 0.5}
+    olaylar:
+      - {t: 0.0, kim: tombik, eylem: al, esya: kupa, ses: false}
+      - {t: 0.0, kim: tombik, eylem: yuru, hedef: [330, 1500], sure: 1.6}
+      - {t: 0.1, kim: pitir, eylem: kon, hedef: [760, 1500], sure: 1.5}
+      - {t: 1.8, kim: tombik, eylem: birak, hedef: [500, 1500]}
+      - {t: 1.9, kim: tombik, eylem: otur}
+      - {t: 2.0, kim: [tombik, pitir], eylem: bak, hedef: ileri}
+      - {t: 2.0, kim: [tombik, pitir], eylem: ifade, ifade: mutlu}
+      - {t: 2.9, kim: tombik, eylem: uyu, sure: 2.9}
+      - {t: 3.1, efekt: zzz, kim: tombik, sure: 2.6}
+      - {t: 3.3, kim: pitir, eylem: don, yon: sol}
+      - {t: 3.3, kim: pitir, eylem: ifade, ifade: sasirmis, sure: 0.7}
+      - {t: 4.0, efekt: ampul, kim: pitir}
+      - {t: 4.0, kim: pitir, eylem: ifade, ifade: kararli}
+      - {t: 4.1, kim: pitir, eylem: kon, hedef: [660, 1500], sure: 0.4}
+      - {t: 4.5, kim: kupa, eylem: git, hedef: pitir.el, sure: 0.25}
+      - {t: 4.75, kim: pitir, eylem: al, esya: kupa}
+      - {t: 4.9, kim: pitir, eylem: uc, hedef: {kim: tombik, dx: 190, dy: -230}, sure: 0.7}
+      - {t: 5.3, efekt: duman, kim: kupa, sure: 1.6}
+      - {t: 5.8, kim: tombik, eylem: ifade, ifade: sevgi, sure: 0.9}
+      - {t: 5.9, efekt: kalpler, kim: tombik}
+      - {t: 6.4, kim: tombik, eylem: kalk}
+      - {t: 6.4, kim: kupa, eylem: git, hedef: tombik.el, sure: 0.3}
+      - {t: 6.7, kim: tombik, eylem: al, esya: kupa}
+      - {t: 6.7, kim: [tombik, pitir], eylem: ifade, ifade: gulme}
+      - {t: 7.0, efekt: parilti, x: 900, y: 1050}
+      - {t: 7.1, efekt: unlem, kim: pitir}
+      - {t: 7.8, kim: tombik, eylem: kos, hedef: [1350, 1500], sure: 1.0}
+      - {t: 7.8, kim: pitir, eylem: uc, hedef: [1350, 1000], sure: 0.9}
+
+  # 4) Gün batımı tepesi: yeni yılın ilk güneşi doğar; sevinç ve güneşin önünde sarılma
+  - mekan: gun_batimi
+    sure: 9.0
+    muzik: duygusal
+    oyuncular:
+      tombik: {x: -250, y: 1500, yon: sag, olcek: 1.05}
+      pitir: {x: -420, y: 1050, yon: sag, olcek: 0.85}
+    esyalar:
+      - {id: kupa, tur: kupa, x: -250, y: 1400, olcek: 0.5}
+    olaylar:
+      - {t: 0.0, kim: tombik, eylem: al, esya: kupa, ses: false}
+      - {t: 0.0, kim: tombik, eylem: yuru, hedef: [210, 1500], sure: 1.4}
+      - {t: 0.1, kim: pitir, eylem: kon, hedef: [870, 1500], sure: 1.6}
+      - {t: 1.7, kim: [tombik, pitir], eylem: bak, hedef: ileri}
+      - {t: 1.7, kim: [tombik, pitir], eylem: ifade, ifade: sasirmis, sure: 0.9}
+      - {t: 1.8, efekt: parilti, x: 540, y: 1250}
+      - {t: 1.9, efekt: duman, kim: kupa, sure: 2.5}
+      - {t: 2.2, ses: tada}
+      - {t: 2.6, kim: [tombik, pitir], eylem: ifade, ifade: gulme}
+      - {t: 2.7, kim: [tombik, pitir], eylem: sevin, sure: 1.4}
+      - {t: 2.8, efekt: notalar, kim: tombik, sure: 1.5}
+      - {t: 4.3, kim: pitir, eylem: ifade, ifade: sevgi}
+      - {t: 4.3, kim: tombik, eylem: yuru, hedef: [400, 1500], sure: 0.8}
+      - {t: 4.4, kim: pitir, eylem: uc, hedef: [540, 1250], sure: 0.9}
+      - {t: 5.3, kim: [tombik, pitir], eylem: saril, sure: 3.2}
+      - {t: 5.3, kamera: yakinlas, kim: tombik, olcek: 1.25, sure: 1.2}
