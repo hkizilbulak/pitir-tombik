@@ -21,3 +21,4 @@
 | 2026-12-30 | Buz Pateni | Buffer'da planlandı (YT 17:00, IG 19:00, TT 20:30) – YT yayınlanmadı (Buffer: günlük paylaşım sınırı hatası) |
 | 2026-12-31 | Yılbaşı Dansı | Buffer'da planlandı (YT 17:00, IG 19:00, TT 20:30) – YT hatırlatmalı (Notify Me, elle yayın); ücretsiz planda YouTube otomatik yayın kapalı |
 | 2027-01-01 | İlk Gün Doğumu | Buffer'da planlandı (YT 17:00, IG 19:00, TT 20:30) – YT hatırlatmalı (Notify Me, elle yayın) |
+| 2027-01-02 | Kış Çiçeği | Onay bekliyor (video hazır; TT 10:00, YT 11:00, IG 12:00 planlanacak) |

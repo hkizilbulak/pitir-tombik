@@ -76,6 +76,21 @@ class Cizer:
                 hedef = s.oyuncular[p.hedef]
                 anahtar = hedef.konum(lt)[1] + (0.5 if p.nokta == 'el' else 0.6)
                 sira = max(sira, {'arka': 0, 'normal': 1, 'on': 2}.get(s.katman.get(p.hedef, 'normal'), 1))
+                # eşya üstündeki eşya (ör. kovadaki çiçek): taşıyan eşyanın zincirini izle,
+                # onun hemen arkasına çiz (taşıyan bir karakterin elindeyse karakterin önüne)
+                derinlik = 0
+                while not hedef.karakter and derinlik < 5:
+                    hp = hedef._parca(lt)
+                    if hp.tur == 'bag' and lt < hp.t1:
+                        ust = s.oyuncular[hp.hedef]
+                        anahtar = ust.konum(lt)[1] + (0.5 if hp.nokta == 'el' else 0.6) - 0.01 * (derinlik + 1)
+                        sira = max(sira, {'arka': 0, 'normal': 1, 'on': 2}.get(s.katman.get(hp.hedef, 'normal'), 1))
+                        hedef = ust
+                    else:
+                        if derinlik == 0:
+                            anahtar = float(hedef.bas.get('z', hedef.konum(lt)[1])) - 0.01
+                        break
+                    derinlik += 1
             durumlar.append((sira, anahtar, ad, oy, d))
         durumlar.sort(key=lambda r: (r[0], r[1]))
         karakterler = {ad: d for (_, _, ad, oy, d) in durumlar if oy.karakter}
